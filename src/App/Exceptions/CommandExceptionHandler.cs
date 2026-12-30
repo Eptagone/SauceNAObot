@@ -49,7 +49,7 @@ sealed class CommandExceptionHandler(
             await client.EditMessageTextAsync(
                 exception.ReceivedMessage.Chat.Id,
                 exception.SentMessage.MessageId,
-                localizer["Message"],
+                text: localizer["Message"],
                 cancellationToken: cancellationToken
             );
         }
