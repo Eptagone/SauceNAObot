@@ -89,7 +89,7 @@ sealed class DeleteApiKeyHandler(
             {
                 await this.ClearStateAsync(message, cancellationToken);
                 await client.SendMessageAsync(
-                    localizer["ApiKeyDeleteCanceled"],
+                    localizer["DeletionCancelled"],
                     chatId: message.Chat.Id,
                     parseMode: FormatStyles.HTML,
                     replyParameters: new()

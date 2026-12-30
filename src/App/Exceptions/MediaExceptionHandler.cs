@@ -47,7 +47,7 @@ sealed class MediaExceptionHandler(
             nameof(UnsupportedFormatException) => "UnsupportedFormat",
             nameof(TooBigFileException) => "TooBigFile",
             nameof(MissingApplicationUrlException) => "MissingApplicationUrl",
-            _ => "Unknown Error",
+            _ => "UnknownError",
         };
 
         var message = exception.ReceivedMessage;

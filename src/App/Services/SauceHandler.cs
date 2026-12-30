@@ -262,7 +262,7 @@ sealed class SauceHandler(
         if (!string.IsNullOrEmpty(characters))
         {
             var label = characters.Contains(',') ? localizer["Characters"] : localizer["Character"];
-            builder.Append(HtmlTextFormatter.Bold($"{localizer[label]}: "));
+            builder.Append(HtmlTextFormatter.Bold($"{label}: "));
             builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(characters));
         }
         // Material
