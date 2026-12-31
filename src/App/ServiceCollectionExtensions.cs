@@ -40,6 +40,7 @@ static class ServiceCollectionExtensions
 
         // Add localization services.
         services.AddLocalization(options => options.ResourcesPath = "Resources");
+        services.TryAddScoped<CultureContext>();
         services.TryAddSingleton<IBetterStringLocalizerFactory, BetterStringLocalizerFactory>();
         services.TryAddTransient(typeof(IBetterStringLocalizer<>), typeof(BetterStringLocalizer<>));
 

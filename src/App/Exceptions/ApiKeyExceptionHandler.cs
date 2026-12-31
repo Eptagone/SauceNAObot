@@ -41,6 +41,7 @@ sealed class ApiKeyExceptionHandler(
             ChatActions.Typing,
             cancellationToken: cancellationToken
         );
+        await contextProvider.LoadAsync(exception.ReceivedMessage, cancellationToken);
         var text = exception.GetType().Name switch
         {
             nameof(ApiKeyNameAlreadyExistsException) => localizer["NameAlreadyExists"],
@@ -54,7 +55,6 @@ sealed class ApiKeyExceptionHandler(
             },
             _ => localizer["UnknownError"],
         };
-        await contextProvider.LoadAsync(exception.ReceivedMessage, cancellationToken);
         await client.SendMessageAsync(
             text,
             chatId: exception.ReceivedMessage.Chat.Id,

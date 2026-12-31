@@ -60,6 +60,7 @@ sealed class SetLangCommand(
         var languageCode = args.ElementAtOrDefault(0);
         if (languageCode is null)
         {
+            await contextProvider.LoadAsync(message, cancellationToken);
             await client.SendMessageAsync(
                 localizer["SetLangHelp"],
                 chatId: message.Chat.Id,

@@ -8,7 +8,9 @@ using Microsoft.Extensions.Localization;
 
 namespace SauceNAO.App.Resources;
 
-/// <inheritdoc />
+/// <summary>
+/// Thread-safe resource localizer that accepts an explicit culture per lookup.
+/// </summary>
 sealed class BetterStringLocalizer(
     ResourceManager resourceManager,
     Assembly resourceAssembly,
@@ -22,75 +24,57 @@ sealed class BetterStringLocalizer(
         baseName,
         resourceNamesCache,
         logger
-    ),
-        IBetterStringLocalizer
+    )
 {
     private readonly string baseName = baseName;
-    private CultureInfo? culture;
 
-    /// <inheritdoc />
-    public override LocalizedString this[string name]
+    public LocalizedString GetString(string name, CultureInfo? culture)
     {
-        get
-        {
-            var value = this.GetStringSafely(name, this.culture);
+        var value = this.GetStringSafely(name, culture);
 
-            return new LocalizedString(
-                name,
-                value ?? name,
-                resourceNotFound: value == null,
-                searchedLocation: this.baseName
-            );
-        }
+        return new LocalizedString(
+            name,
+            value ?? name,
+            resourceNotFound: value == null,
+            searchedLocation: this.baseName
+        );
     }
 
-    /// <inheritdoc />
-    public override LocalizedString this[string name, params object[] arguments]
+    public LocalizedString GetString(string name, CultureInfo? culture, params object[] arguments)
     {
-        get
-        {
-            var format = this.GetStringSafely(name, this.culture);
-            var value = string.Format(CultureInfo.CurrentCulture, format ?? name, arguments);
+        var format = this.GetStringSafely(name, culture);
+        var value = string.Format(culture ?? CultureInfo.CurrentCulture, format ?? name, arguments);
 
-            return new LocalizedString(
-                name,
-                value,
-                resourceNotFound: format == null,
-                searchedLocation: this.baseName
-            );
-        }
+        return new LocalizedString(
+            name,
+            value,
+            resourceNotFound: format == null,
+            searchedLocation: this.baseName
+        );
     }
-
-    /// <inheritdoc />
-    public void ChangeCulture(CultureInfo? culture)
-    {
-        this.culture = culture;
-    }
-
-    /// <inheritdoc />
-    public void ChangeCulture(string languageCode) =>
-        this.ChangeCulture(new CultureInfo(languageCode));
 }
 
-class BetterStringLocalizer<TResourceSource>(IBetterStringLocalizerFactory factory)
-    : IBetterStringLocalizer<TResourceSource>
+sealed class BetterStringLocalizer<TResourceSource>(
+    IBetterStringLocalizerFactory factory,
+    CultureContext cultureContext
+) : IBetterStringLocalizer<TResourceSource>
 {
-    private readonly IBetterStringLocalizer localizer = (
-        factory.Create(typeof(TResourceSource)) as IBetterStringLocalizer
-    )!;
+    private readonly BetterStringLocalizer localizer = (BetterStringLocalizer)
+        factory.Create(typeof(TResourceSource));
 
-    public LocalizedString this[string name] => this.localizer[name];
+    public LocalizedString this[string name] =>
+        this.localizer.GetString(name, cultureContext.Culture);
 
     public LocalizedString this[string name, params object[] arguments] =>
-        this.localizer[name, arguments];
+        this.localizer.GetString(name, cultureContext.Culture, arguments);
 
     /// <inheritdoc />
     public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) =>
         this.localizer.GetAllStrings(includeParentCultures);
 
     /// <inheritdoc />
-    public void ChangeCulture(CultureInfo? culture) => this.localizer.ChangeCulture(culture);
+    public void ChangeCulture(CultureInfo? culture) => cultureContext.Culture = culture;
 
     /// <inheritdoc />
-    public void ChangeCulture(string languageCode) => this.localizer.ChangeCulture(languageCode);
+    public void ChangeCulture(string languageCode) => cultureContext.SetCulture(languageCode);
 }

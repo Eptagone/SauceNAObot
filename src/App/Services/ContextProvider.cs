@@ -14,7 +14,7 @@ namespace SauceNAO.App.Services;
 sealed class ContextProvider(
     IUserRepository users,
     IChatRepository groups,
-    IBetterStringLocalizerFactory localizerFactory
+    CultureContext cultureContext
 ) : IContextProvider
 {
     public async Task<UserEntity> LoadAsync(Message message, CancellationToken cancellationToken)
@@ -28,7 +28,7 @@ sealed class ContextProvider(
         var user = await users.UpsertAsync(from, false, cancellationToken);
         if (user.LanguageCode is not null)
         {
-            localizerFactory.ChangeCulture(user.LanguageCode);
+            cultureContext.SetCulture(user.LanguageCode);
         }
         return user;
     }
@@ -45,11 +45,11 @@ sealed class ContextProvider(
             : await groups.UpsertFromMessageAsync(message, cancellationToken);
         if (user.LanguageCode is not null)
         {
-            localizerFactory.ChangeCulture(user.LanguageCode);
+            cultureContext.SetCulture(user.LanguageCode);
         }
         else if (group?.LanguageCode is not null)
         {
-            localizerFactory.ChangeCulture(group.LanguageCode);
+            cultureContext.SetCulture(group.LanguageCode);
         }
         return (user, group);
     }
