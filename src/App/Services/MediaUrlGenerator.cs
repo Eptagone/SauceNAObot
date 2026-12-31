@@ -10,6 +10,7 @@ using SauceNAO.Core.Models;
 using SauceNAO.Core.Services;
 using Telegram.BotAPI;
 using Telegram.BotAPI.AvailableMethods;
+using Telegram.BotAPI.AvailableTypes;
 using Telegram.BotAPI.Extensions;
 using TelegramFile = Telegram.BotAPI.AvailableTypes.File;
 
@@ -20,7 +21,7 @@ sealed class MediaUrlGenerator(
     IOptions<BotConfiguration> botOptions,
     ITelegramBotClient client,
     IFrameExtractor frameExtractor,
-    HttpClient httpClient,
+    IHttpClientFactory httpClientFactory,
     LinkGenerator links
 ) : IMediaUrlGenerator
 {
@@ -66,7 +67,7 @@ sealed class MediaUrlGenerator(
             Path.GetTempPath(),
             Assembly.GetExecutingAssembly().GetName().Name
         );
-        string? safeUrl = null;
+        string? safeUrl;
 
         // If the file is a video, download the first frame
         if (
@@ -75,78 +76,74 @@ sealed class MediaUrlGenerator(
         )
         {
             var fileName = $"{target.Media.FileUniqueId}.jpg";
-            if (!Directory.Exists(tempFolderPath))
-            {
-                Directory.CreateDirectory(tempFolderPath);
-            }
-            var outputPath = Path.Join(tempFolderPath, $"{target.Media.FileUniqueId}.jpg");
-            if (!File.Exists(outputPath))
+            Directory.CreateDirectory(tempFolderPath);
+
+            var outputPath = Path.Join(tempFolderPath, fileName);
+            if (!System.IO.File.Exists(outputPath))
             {
                 var ext = Path.GetExtension(file.FilePath);
                 var inputFileName = Path.Join(tempFolderPath, $"{target.Media.FileId}{ext}");
-                if (!File.Exists(inputFileName))
+                if (!System.IO.File.Exists(inputFileName))
                 {
                     var downloadUrl = client.BuildFileDownloadLink(file)!;
-                    try
-                    {
-                        var stream = await httpClient.GetStreamAsync(
-                            downloadUrl,
-                            cancellationToken
-                        );
-                        using var fileStream = File.Create(inputFileName);
-                        await stream.CopyToAsync(fileStream, cancellationToken);
-                    }
-                    catch (Exception exp)
-                    {
-                        throw new DownloadFailedException(target.Message, downloadUrl, exp);
-                    }
+                    await this.DownloadAtomicallyAsync(
+                        downloadUrl,
+                        inputFileName,
+                        target.Message,
+                        cancellationToken
+                    );
                 }
 
-                await frameExtractor.ExtractAsync(inputFileName, outputPath, cancellationToken);
+                var stagingOutput = Path.Join(
+                    tempFolderPath,
+                    $"{target.Media.FileUniqueId}.{Guid.NewGuid():N}.jpg"
+                );
+                try
+                {
+                    await frameExtractor.ExtractAsync(
+                        inputFileName,
+                        stagingOutput,
+                        cancellationToken
+                    );
+                    System.IO.File.Move(stagingOutput, outputPath, overwrite: true);
+                }
+                finally
+                {
+                    TryDeleteFile(stagingOutput);
+                }
             }
-            safeUrl = links.GetUriByAction(
+
+            safeUrl = this.BuildActionUrl(
                 nameof(TemporalFileController.GetTemporalFile),
-                nameof(TemporalFileController).Replace("Controller", string.Empty),
-                new { fileName },
-                applicationUrl.Scheme,
-                hostString,
-                new PathString(applicationUrl.PathAndQuery),
-                new FragmentString(applicationUrl.Fragment)
+                fileName,
+                applicationUrl,
+                hostString
             );
         }
-        // If not custom api server is set, download the file to the temp folder
+        // If no custom API server is set, download the file to the temp folder
         else if (string.IsNullOrEmpty(botOptions.Value.ServerAddress))
         {
             var fileExt = Path.GetExtension(file.FilePath);
             var fileName = $"{target.Media.FileUniqueId}{fileExt}";
+            Directory.CreateDirectory(tempFolderPath);
 
-            if (!Directory.Exists(tempFolderPath))
-            {
-                Directory.CreateDirectory(tempFolderPath);
-            }
             var output = Path.Join(tempFolderPath, fileName);
-            if (!File.Exists(output))
+            if (!System.IO.File.Exists(output))
             {
                 var downloadUrl = client.BuildFileDownloadLink(file)!;
-                try
-                {
-                    var stream = await httpClient.GetStreamAsync(downloadUrl, cancellationToken);
-                    using var fileStream = File.Create(output);
-                    await stream.CopyToAsync(fileStream, cancellationToken);
-                }
-                catch (Exception exp)
-                {
-                    throw new DownloadFailedException(target.Message, downloadUrl, exp);
-                }
+                await this.DownloadAtomicallyAsync(
+                    downloadUrl,
+                    output,
+                    target.Message,
+                    cancellationToken
+                );
             }
-            safeUrl = links.GetUriByAction(
+
+            safeUrl = this.BuildActionUrl(
                 nameof(TemporalFileController.GetTemporalFile),
-                nameof(TemporalFileController).Replace("Controller", string.Empty),
-                new { fileName },
-                applicationUrl.Scheme,
-                hostString,
-                new PathString(applicationUrl.PathAndQuery),
-                new FragmentString(applicationUrl.Fragment)
+                fileName,
+                applicationUrl,
+                hostString
             );
         }
         else
@@ -156,19 +153,75 @@ sealed class MediaUrlGenerator(
                 .Last(x => !string.IsNullOrEmpty(x))
                 .Replace(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
                 .TrimStart(Path.AltDirectorySeparatorChar);
-            safeUrl = links.GetUriByAction(
+            safeUrl = this.BuildActionUrl(
                 nameof(TemporalFileController.GetFile),
-                nameof(TemporalFileController).Replace("Controller", string.Empty),
-                new { fileName },
-                applicationUrl.Scheme,
-                hostString,
-                new PathString(applicationUrl.PathAndQuery),
-                new FragmentString(applicationUrl.Fragment)
+                fileName,
+                applicationUrl,
+                hostString
             );
         }
 
         safeUrl = safeUrl?.Replace("%2F", Path.AltDirectorySeparatorChar.ToString());
         return safeUrl ?? throw new InvalidOperationException("Failed to generate safe media url.");
+    }
+
+    private string? BuildActionUrl(
+        string actionName,
+        string? fileName,
+        Uri applicationUrl,
+        HostString hostString
+    ) =>
+        links.GetUriByAction(
+            actionName,
+            nameof(TemporalFileController).Replace("Controller", string.Empty),
+            new { fileName },
+            applicationUrl.Scheme,
+            hostString,
+            new PathString(applicationUrl.PathAndQuery),
+            new FragmentString(applicationUrl.Fragment)
+        );
+
+    private async Task DownloadAtomicallyAsync(
+        string downloadUrl,
+        string destinationPath,
+        Message message,
+        CancellationToken cancellationToken
+    )
+    {
+        var stagingPath = $"{destinationPath}.{Guid.NewGuid():N}.tmp";
+        var httpClient = httpClientFactory.CreateClient(nameof(MediaUrlGenerator));
+        try
+        {
+            await using var stream = await httpClient.GetStreamAsync(
+                downloadUrl,
+                cancellationToken
+            );
+            await using (var fileStream = System.IO.File.Create(stagingPath))
+            {
+                await stream.CopyToAsync(fileStream, cancellationToken);
+            }
+            System.IO.File.Move(stagingPath, destinationPath, overwrite: true);
+        }
+        catch (Exception exp)
+        {
+            TryDeleteFile(stagingPath);
+            throw new DownloadFailedException(message, downloadUrl, exp);
+        }
+    }
+
+    private static void TryDeleteFile(string path)
+    {
+        try
+        {
+            if (System.IO.File.Exists(path))
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+        catch
+        {
+            // Ignore best-effort cleanup errors.
+        }
     }
 
     private async Task<TelegramFile> GetFileAsync(

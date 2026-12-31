@@ -17,6 +17,9 @@ sealed class ContextProvider(
     CultureContext cultureContext
 ) : IContextProvider
 {
+    private readonly Dictionary<long, UserEntity> cachedUsers = [];
+    private readonly Dictionary<long, ChatEntity> cachedGroups = [];
+
     public async Task<UserEntity> LoadAsync(Message message, CancellationToken cancellationToken)
     {
         var (user, _) = await this.LoadAllAsync(message, cancellationToken);
@@ -25,7 +28,12 @@ sealed class ContextProvider(
 
     public async Task<UserEntity> LoadAsync(User from, CancellationToken cancellationToken)
     {
-        var user = await users.UpsertAsync(from, false, cancellationToken);
+        if (!this.cachedUsers.TryGetValue(from.Id, out var user))
+        {
+            user = await users.UpsertAsync(from, false, cancellationToken);
+            this.cachedUsers[from.Id] = user;
+        }
+
         if (user.LanguageCode is not null)
         {
             cultureContext.SetCulture(user.LanguageCode);
@@ -39,10 +47,24 @@ sealed class ContextProvider(
     )
     {
         var isPrivateChat = message.Chat.Type == ChatTypes.Private;
-        var user = await users.UpsertAsync(message.From!, isPrivateChat, cancellationToken);
-        var group = isPrivateChat
-            ? null
-            : await groups.UpsertFromMessageAsync(message, cancellationToken);
+        var from = message.From!;
+
+        if (!this.cachedUsers.TryGetValue(from.Id, out var user))
+        {
+            user = await users.UpsertAsync(from, isPrivateChat, cancellationToken);
+            this.cachedUsers[from.Id] = user;
+        }
+
+        ChatEntity? group = null;
+        if (!isPrivateChat)
+        {
+            if (!this.cachedGroups.TryGetValue(message.Chat.Id, out group))
+            {
+                group = await groups.UpsertFromMessageAsync(message, cancellationToken);
+                this.cachedGroups[message.Chat.Id] = group;
+            }
+        }
+
         if (user.LanguageCode is not null)
         {
             cultureContext.SetCulture(user.LanguageCode);

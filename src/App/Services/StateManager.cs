@@ -87,6 +87,6 @@ sealed class StateManager(IDistributedCache cache, IServiceProvider serviceProvi
         where TState : class
     {
         var name = typeof(TState).Name;
-        return $"state/{name}/{message.Chat.Id}";
+        return $"state/{name}/{message.Chat.Id}/{message.From?.Id}";
     }
 }
