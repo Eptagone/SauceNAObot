@@ -28,23 +28,28 @@ sealed class UpdateHandlerPool(ILogger<UpdateHandlerPool> logger, IServiceProvid
     {
         var actionBlock = new ActionBlock<(Update, CancellationToken)>(
             this.ProcessUpdateAsync,
-            new ExecutionDataflowBlockOptions
-            {
-                MaxDegreeOfParallelism = 32,
-                CancellationToken = stoppingToken,
-            }
+            new ExecutionDataflowBlockOptions { MaxDegreeOfParallelism = 32 }
         );
 
-        while (!stoppingToken.IsCancellationRequested)
+        try
         {
-            var update = await this.updates.Reader.ReadAsync(stoppingToken);
-            if (update is not null)
+            await foreach (var update in this.updates.Reader.ReadAllAsync(stoppingToken))
             {
-                actionBlock.Post((update, stoppingToken));
+                if (update is not null)
+                {
+                    actionBlock.Post((update, stoppingToken));
+                }
             }
         }
-
-        actionBlock.Complete();
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Normal shutdown.
+        }
+        finally
+        {
+            actionBlock.Complete();
+            await actionBlock.Completion;
+        }
     }
 
     // Process the update.
@@ -55,9 +60,11 @@ sealed class UpdateHandlerPool(ILogger<UpdateHandlerPool> logger, IServiceProvid
 #if DEBUG
         var stoppingToken = cancellationToken;
 #else
-        var ss = new CancellationTokenSource();
-        ss.CancelAfter(TimeSpan.FromSeconds(30));
-        var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, ss.Token);
+        using var ss = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(
+            cancellationToken,
+            ss.Token
+        );
         var stoppingToken = cts.Token;
 #endif
 

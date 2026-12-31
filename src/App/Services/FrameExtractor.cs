@@ -18,34 +18,61 @@ sealed class FrameExtractor(IOptions<FilesConfiguration> options) : IFrameExtrac
     private readonly string ffmpegPath = options.Value.FFmpegPath ?? "ffmpeg";
 
     /// <inheritdoc/>
-    public Task ExtractAsync(string input, string output, CancellationToken cancellationToken)
-    {
-        var command = $"-i \"{input}\" -frames:v 1 -q:v 2 -update 1 \"{output}\" -y";
-        return this.RunFFmpeg(command, cancellationToken);
-    }
-
-    /// <summary>
-    /// Executes an FFmpeg command with the specified arguments and captures the output log.
-    /// </summary>
-    /// <param name="arguments">Command-line arguments for FFmpeg.</param>
-    /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>True if the command executed successfully, false otherwise.</returns>
-    async Task RunFFmpeg(string arguments, CancellationToken cancellationToken)
+    public async Task ExtractAsync(
+        string input,
+        string output,
+        CancellationToken cancellationToken
+    )
     {
         using Process convtask = new();
         convtask.StartInfo.FileName = this.ffmpegPath;
-        convtask.StartInfo.Arguments = arguments;
+        convtask.StartInfo.ArgumentList.Add("-i");
+        convtask.StartInfo.ArgumentList.Add(input);
+        convtask.StartInfo.ArgumentList.Add("-frames:v");
+        convtask.StartInfo.ArgumentList.Add("1");
+        convtask.StartInfo.ArgumentList.Add("-q:v");
+        convtask.StartInfo.ArgumentList.Add("2");
+        convtask.StartInfo.ArgumentList.Add("-update");
+        convtask.StartInfo.ArgumentList.Add("1");
+        convtask.StartInfo.ArgumentList.Add(output);
+        convtask.StartInfo.ArgumentList.Add("-y");
         convtask.StartInfo.UseShellExecute = false;
         convtask.StartInfo.RedirectStandardOutput = false;
         convtask.StartInfo.RedirectStandardError = true;
+
         try
         {
-            convtask.Start(); // start the FFmpeg process
+            convtask.Start();
+        }
+        catch (Exception ex)
+        {
+            throw new FFmpegException($"Failed to start FFmpeg: {ex.Message}");
+        }
+
+        var errorTask = convtask.StandardError.ReadToEndAsync(cancellationToken);
+        try
+        {
             await convtask.WaitForExitAsync(cancellationToken);
         }
         catch
         {
-            var log = convtask.StandardError.ReadToEnd();
+            try
+            {
+                if (!convtask.HasExited)
+                {
+                    convtask.Kill(entireProcessTree: true);
+                }
+            }
+            catch
+            {
+                // Ignore cleanup failure if process already exited.
+            }
+            throw;
+        }
+
+        var log = await errorTask;
+        if (convtask.ExitCode != 0)
+        {
             throw new FFmpegException(log);
         }
     }

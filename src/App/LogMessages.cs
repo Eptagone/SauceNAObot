@@ -40,4 +40,18 @@ internal static partial class LogMessages
         string commandName,
         Exception? e
     );
+
+    [LoggerMessage(
+        EventId = 20,
+        Level = LogLevel.Error,
+        Message = "Failed to poll updates from Telegram Bot API"
+    )]
+    internal static partial void LogLongPollingFailed(this ILogger logger, Exception e);
+
+    [LoggerMessage(
+        EventId = 21,
+        Level = LogLevel.Error,
+        Message = "Failed to run bot startup setup"
+    )]
+    internal static partial void LogSetupFailed(this ILogger logger, Exception e);
 }

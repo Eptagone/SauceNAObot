@@ -17,7 +17,8 @@ namespace SauceNAO.App;
 sealed class SetupWorker(
     IServiceProvider serviceProvider,
     IOptions<AppConfiguration> appOptions,
-    IOptions<BotConfiguration> botOptions
+    IOptions<BotConfiguration> botOptions,
+    ILogger<SetupWorker> logger
 ) : BackgroundService
 {
     private readonly AppConfiguration appConfiguration = appOptions.Value;
@@ -25,11 +26,22 @@ sealed class SetupWorker(
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        var scope = serviceProvider.CreateScope();
+        using var scope = serviceProvider.CreateScope();
         var client = scope.ServiceProvider.GetRequiredService<ITelegramBotClient>();
 
-        await SetupCommandsAsync(client, stoppingToken);
-        await this.ConfigureUpdateStrategyAsync(client, stoppingToken);
+        try
+        {
+            await SetupCommandsAsync(client, stoppingToken);
+            await this.ConfigureUpdateStrategyAsync(client, stoppingToken);
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Normal shutdown.
+        }
+        catch (Exception e)
+        {
+            logger.LogSetupFailed(e);
+        }
     }
 
     private static async Task SetupCommandsAsync(
