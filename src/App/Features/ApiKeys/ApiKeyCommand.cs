@@ -19,7 +19,7 @@ namespace SauceNAO.App.Features.ApiKeys;
 ]
 sealed class ApiKeyCommand(
     IStateManager stateManager,
-    IApiKeyRespository apiKeyRespository,
+    IApiKeyRepository apiKeyRepository,
     IContextProvider contextProvider,
     IBetterStringLocalizer<ApiKeyCommand> localizer,
     ITelegramBotClient client
@@ -81,7 +81,7 @@ sealed class ApiKeyCommand(
                             ChatActions.Typing,
                             cancellationToken: cancellationToken
                         );
-                        var apiKeys = await apiKeyRespository.GetByUserIdAsync(
+                        var apiKeys = await apiKeyRepository.GetByUserIdAsync(
                             message.From!.Id,
                             cancellationToken
                         );
@@ -122,7 +122,7 @@ sealed class ApiKeyCommand(
                             ChatActions.Typing,
                             cancellationToken: cancellationToken
                         );
-                        var apiKeys = await apiKeyRespository.GetByUserIdAsync(
+                        var apiKeys = await apiKeyRepository.GetByUserIdAsync(
                             message.From!.Id,
                             cancellationToken
                         );

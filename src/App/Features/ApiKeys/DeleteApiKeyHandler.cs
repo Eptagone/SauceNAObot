@@ -15,7 +15,7 @@ namespace SauceNAO.App.Features.ApiKeys;
 sealed class DeleteApiKeyHandler(
     IStateManager stateManager,
     IContextProvider contextProvider,
-    IApiKeyRespository apiKeyRespository,
+    IApiKeyRepository apiKeyRepository,
     IBetterStringLocalizer<DeleteApiKeyHandler> localizer,
     ITelegramBotClient client
 ) : UserStateHandler<DeleteApiKeyState>(stateManager)
@@ -33,7 +33,7 @@ sealed class DeleteApiKeyHandler(
         );
         await contextProvider.LoadAsync(message, cancellationToken);
 
-        var apiKeys = await apiKeyRespository.GetByUserIdAsync(message.From!.Id, cancellationToken);
+        var apiKeys = await apiKeyRepository.GetByUserIdAsync(message.From!.Id, cancellationToken);
         if (!apiKeys.Any(k => k.Name == state.Name))
         {
             await this.ClearStateAsync(message, cancellationToken);
@@ -104,7 +104,7 @@ sealed class DeleteApiKeyHandler(
 
         foreach (var apiKey in apiKeys.Where(k => k.Name == state.Name))
         {
-            await apiKeyRespository.DeleteAsync(apiKey, cancellationToken);
+            await apiKeyRepository.DeleteAsync(apiKey, cancellationToken);
         }
         await this.ClearStateAsync(message, cancellationToken);
         await client.SendMessageAsync(

@@ -17,7 +17,7 @@ namespace SauceNAO.App.Features.ApiKeys;
 sealed class AddApiKeyHandler(
     IStateManager stateManager,
     IContextProvider contextProvider,
-    IApiKeyRespository apiKeyRepository,
+    IApiKeyRepository apiKeyRepository,
     ISauceNAOClient snao,
     IBetterStringLocalizer<AddApiKeyHandler> localizer,
     ITelegramBotClient client
@@ -163,8 +163,15 @@ sealed class AddApiKeyHandler(
         {
             var yesLabel = localizer["Yes"];
             var noLabel = localizer["No"];
-            askAgain:
-            if (string.IsNullOrEmpty(input))
+            if (input == yesLabel)
+            {
+                state.IsPublic = true;
+            }
+            else if (input == noLabel)
+            {
+                state.IsPublic = false;
+            }
+            else
             {
                 await client.SendMessageAsync(
                     localizer["AskForShare"],
@@ -187,19 +194,6 @@ sealed class AddApiKeyHandler(
                     cancellationToken: cancellationToken
                 );
                 return;
-            }
-            else if (input == yesLabel)
-            {
-                state.IsPublic = true;
-            }
-            else if (input == noLabel)
-            {
-                state.IsPublic = false;
-            }
-            else
-            {
-                input = null;
-                goto askAgain;
             }
         }
 

@@ -8,7 +8,7 @@ namespace SauceNAO.Core.Data;
 /// <summary>
 /// Represents a repository for API keys used to access the SauceNAO API.
 /// </summary>
-public interface IApiKeyRespository : IRepository<ApiKey>
+public interface IApiKeyRepository : IRepository<ApiKey>
 {
     /// <summary>
     /// Get the API keys for a specific user.

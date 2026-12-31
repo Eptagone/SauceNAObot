@@ -246,7 +246,7 @@ sealed class FakeStateManager : IStateManager
     }
 }
 
-sealed class FakeApiKeyRepository(IEnumerable<ApiKey>? initialKeys = null) : IApiKeyRespository
+sealed class FakeApiKeyRepository(IEnumerable<ApiKey>? initialKeys = null) : IApiKeyRepository
 {
     public List<ApiKey> Keys { get; } = [.. (initialKeys ?? [])];
 
@@ -347,6 +347,8 @@ sealed class FakeMediaFileRepository : IMediaFileRepository
 
 sealed class FakeUserRepository : IUserRepository
 {
+    public int UpsertCount { get; private set; }
+
     public Task<int> CountAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult(0);
 
@@ -371,7 +373,13 @@ sealed class FakeUserRepository : IUserRepository
         User user,
         bool isDm,
         CancellationToken cancellationToken
-    ) => Task.FromResult(new UserEntity(user.Id, user.FirstName));
+    )
+    {
+        this.UpsertCount++;
+        return Task.FromResult(
+            new UserEntity(user.Id, user.FirstName) { LanguageCode = user.LanguageCode }
+        );
+    }
 }
 
 sealed class FakeChatRepository : IChatRepository

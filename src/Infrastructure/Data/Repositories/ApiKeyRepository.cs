@@ -13,7 +13,7 @@ namespace SauceNAO.Infrastructure.Data.Repositories;
 /// </summary>
 sealed class ApiKeyRepository(SnaoDbContext context)
     : RepositoryBase<ApiKey>(context),
-        IApiKeyRespository
+        IApiKeyRepository
 {
     public async Task<IEnumerable<ApiKey>> GetByUserIdAsync(
         long userId,

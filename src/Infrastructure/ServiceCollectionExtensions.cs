@@ -33,7 +33,7 @@ public static class ServiceCollectionExtensions
         );
 
         // Add repositories
-        services.AddScoped<IApiKeyRespository, ApiKeyRepository>();
+        services.AddScoped<IApiKeyRepository, ApiKeyRepository>();
         services.AddScoped<IChatRepository, ChatRepository>();
         services.AddScoped<IMediaFileRepository, MediaFileRepository>();
         services.AddScoped<ISearchHistoryRepository, SearchHistoryRepository>();

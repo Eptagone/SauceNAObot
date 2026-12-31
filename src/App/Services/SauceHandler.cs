@@ -25,7 +25,7 @@ sealed class SauceHandler(
     ISauceNAOClient snao,
     ISearchHistoryRepository searchHistory,
     IMediaFileRepository mediaRepository,
-    IApiKeyRespository apiKeyRepository,
+    IApiKeyRepository apiKeyRepository,
     IBetterStringLocalizer<SauceHandler> localizer
 ) : ISauceHandler
 {
