@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Quetzal Rivera.
 // Licensed under the GNU General Public License v3.0, See LICENCE in the project root for license information.
 
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using SauceNAO.Core.Configuration;
@@ -25,7 +27,15 @@ public sealed class WebhookController(
         [FromBody] Update update
     )
     {
-        if (optionsAccessor.Value.SecretToken != secretToken)
+        var expectedToken = optionsAccessor.Value.SecretToken;
+        if (
+            string.IsNullOrEmpty(expectedToken)
+            || string.IsNullOrEmpty(secretToken)
+            || !CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(expectedToken),
+                Encoding.UTF8.GetBytes(secretToken)
+            )
+        )
         {
             return this.Unauthorized();
         }

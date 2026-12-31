@@ -23,16 +23,30 @@ public sealed class TemporalFileController(
     [ResponseCache(Duration = 3600)]
     public IActionResult GetTemporalFile(string fileName)
     {
-        var tempFolderPath = Path.Join(
-            Path.GetTempPath(),
-            Assembly.GetExecutingAssembly().GetName().Name
+        if (string.IsNullOrWhiteSpace(fileName) || Path.GetFileName(fileName) != fileName)
+        {
+            return this.BadRequest("Invalid file name.");
+        }
+
+        var tempFolderPath = Path.GetFullPath(
+            Path.Join(Path.GetTempPath(), Assembly.GetExecutingAssembly().GetName().Name)
         );
         if (!Directory.Exists(tempFolderPath))
         {
             return this.NotFound("No temporal files found.");
         }
 
-        var filePath = Path.Join(tempFolderPath, fileName);
+        var filePath = Path.GetFullPath(Path.Join(tempFolderPath, fileName));
+        if (
+            !filePath.StartsWith(
+                tempFolderPath + Path.DirectorySeparatorChar,
+                StringComparison.OrdinalIgnoreCase
+            )
+        )
+        {
+            return this.BadRequest("Invalid file name.");
+        }
+
         if (!Path.Exists(filePath))
         {
             return this.NotFound("No temporal file found.");
@@ -50,6 +64,15 @@ public sealed class TemporalFileController(
         if (string.IsNullOrEmpty(options.Value.ServerAddress))
         {
             return this.NotFound("File not found.");
+        }
+
+        if (
+            string.IsNullOrWhiteSpace(fileName)
+            || Path.IsPathRooted(fileName)
+            || fileName.Replace('\\', '/').Split('/').Any(segment => segment == "..")
+        )
+        {
+            return this.BadRequest("Invalid file path.");
         }
 
         var downloadUrl = client.BuildFileDownloadLink(fileName);
