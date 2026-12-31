@@ -252,48 +252,47 @@ sealed class SauceHandler(
             .Select(r => r.EstimationTime)
             .FirstOrDefault(v => !string.IsNullOrEmpty(v));
 
+        const int maxMessageLength = 4096;
+
         // Add the title to the sauce.
         if (!string.IsNullOrEmpty(title))
         {
-            builder.AppendLine(HtmlTextFormatter.Bold(title));
-            builder.AppendLine();
+            AppendFormattedLine(builder, HtmlTextFormatter.Bold(title), maxMessageLength);
+            if (builder.Length + Environment.NewLine.Length <= maxMessageLength)
+            {
+                builder.AppendLine();
+            }
         }
         // Characters
         if (!string.IsNullOrEmpty(characters))
         {
             var label = characters.Contains(',') ? localizer["Characters"] : localizer["Character"];
-            builder.Append(HtmlTextFormatter.Bold($"{label}: "));
-            builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(characters));
+            AppendField(builder, label, characters, maxMessageLength);
         }
         // Material
         if (!string.IsNullOrEmpty(material))
         {
-            builder.Append(HtmlTextFormatter.Bold($"{localizer["Material"]}: "));
-            builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(material));
+            AppendField(builder, localizer["Material"], material, maxMessageLength);
         }
         // Part
         if (!string.IsNullOrEmpty(part))
         {
-            builder.Append(HtmlTextFormatter.Bold($"{localizer["Part"]}: "));
-            builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(part));
+            AppendField(builder, localizer["Part"], part, maxMessageLength);
         }
         // Creator
         if (!string.IsNullOrEmpty(author))
         {
-            builder.Append(HtmlTextFormatter.Bold($"{localizer["Creator"]}: "));
-            builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(author));
+            AppendField(builder, localizer["Creator"], author, maxMessageLength);
         }
         // Year
         if (!string.IsNullOrEmpty(year))
         {
-            builder.Append(HtmlTextFormatter.Bold($"{localizer["Year"]}: "));
-            builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(year));
+            AppendField(builder, localizer["Year"], year, maxMessageLength);
         }
         // Estimation Time
         if (!string.IsNullOrEmpty(estimationTime))
         {
-            builder.Append(HtmlTextFormatter.Bold($"{localizer["EstimationTime"]}: "));
-            builder.AppendLine(HtmlTextFormatter.EncodeHtmlCharacters(estimationTime));
+            AppendField(builder, localizer["EstimationTime"], estimationTime, maxMessageLength);
         }
 
         var keyboard = new InlineKeyboardBuilder();
@@ -317,10 +316,7 @@ sealed class SauceHandler(
             if (originalUrl.Contains("i.pximg.net"))
             {
                 string pid = Path.GetFileNameWithoutExtension(originalUrl);
-                finalUrl = string.Format(
-                    "http://www.pixiv.net/member_illust.php?mode=medium&amp;illust_id={0}",
-                    pid.Split('_')[0]
-                );
+                finalUrl = $"https://www.pixiv.net/artworks/{pid.Split('_')[0]}";
             }
             // Fix Kemono URLs
             else if (originalUrl.Contains("kemono.party"))
@@ -348,17 +344,58 @@ sealed class SauceHandler(
         }
 
         var sauceMsg = builder.ToString();
-        // Truncate the text if it's longer than 4096 characters.
-        if (sauceMsg.Length > 4096)
-        {
-            sauceMsg = sauceMsg[..4096];
-        }
-        else if (string.IsNullOrWhiteSpace(sauceMsg))
+        if (string.IsNullOrWhiteSpace(sauceMsg))
         {
             sauceMsg = "Unknown sauce";
         }
 
         // Return the sauce and the buttons.
         return (sauceMsg, new InlineKeyboardMarkup(keyboard));
+    }
+
+    private static void AppendFormattedLine(StringBuilder builder, string line, int maxLength)
+    {
+        if (builder.Length + line.Length + Environment.NewLine.Length <= maxLength)
+        {
+            builder.AppendLine(line);
+        }
+    }
+
+    private static void AppendField(
+        StringBuilder builder,
+        string label,
+        string value,
+        int maxLength
+    )
+    {
+        var prefix = HtmlTextFormatter.Bold($"{label}: ");
+        var available = maxLength - builder.Length - prefix.Length - Environment.NewLine.Length;
+        if (available <= 0)
+        {
+            return;
+        }
+
+        var encoded = HtmlTextFormatter.EncodeHtmlCharacters(value);
+        if (encoded.Length > available)
+        {
+            // Trim raw value iteratively so we never split an HTML entity.
+            var trimmed = value;
+            while (trimmed.Length > 0)
+            {
+                trimmed = trimmed[..Math.Min(trimmed.Length - 1, available)];
+                encoded = HtmlTextFormatter.EncodeHtmlCharacters(trimmed) + "...";
+                if (encoded.Length <= available)
+                {
+                    break;
+                }
+            }
+            if (encoded.Length > available)
+            {
+                return;
+            }
+        }
+
+        builder.Append(prefix);
+        builder.AppendLine(encoded);
     }
 }

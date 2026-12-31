@@ -7,6 +7,7 @@ using SauceNAO.Core.Services;
 using Telegram.BotAPI;
 using Telegram.BotAPI.AvailableMethods;
 using Telegram.BotAPI.AvailableTypes;
+using Telegram.BotAPI.Extensions;
 using Telegram.BotAPI.Extensions.Commands;
 
 namespace SauceNAO.App.Features.ApiKeys;
@@ -84,13 +85,12 @@ sealed class ApiKeyCommand(
                             message.From!.Id,
                             cancellationToken
                         );
-                        await contextProvider.LoadAsync(message, cancellationToken);
                         var text = apiKeys.Any()
                             ? localizer[
                                 "ApiKeyList",
                                 apiKeys
                                     .Select(k =>
-                                        $"<b>{k.Name}:</b> <tg-spoiler><code>{k.Value}</code></tg-spoiler>"
+                                        $"<b>{HtmlTextFormatter.EncodeHtmlCharacters(k.Name)}:</b> <tg-spoiler><code>{HtmlTextFormatter.EncodeHtmlCharacters(k.Value)}</code></tg-spoiler>"
                                     )
                                     .Aggregate((a, b) => $"{a}\n{b}")
                             ]
@@ -144,7 +144,7 @@ sealed class ApiKeyCommand(
                         else
                         {
                             await client.SendMessageAsync(
-                                localizer["ApiKeyDetail", value],
+                                localizer["ApiKeyDetail", HtmlTextFormatter.EncodeHtmlCharacters(value)],
                                 chatId: message.Chat.Id,
                                 parseMode: FormatStyles.HTML,
                                 replyParameters: new()
@@ -161,7 +161,6 @@ sealed class ApiKeyCommand(
                 case "help":
                 default:
                     {
-                        await contextProvider.LoadAsync(message, cancellationToken);
                         await client.SendMessageAsync(
                             localizer["ApiKeyHelp"],
                             chatId: message.Chat.Id,

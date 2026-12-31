@@ -56,8 +56,27 @@ sealed class DeleteApiKeyHandler(
         {
             var yesLabel = localizer["Yes"];
             var noLabel = localizer["No"];
-            askAgain:
-            if (string.IsNullOrEmpty(input))
+            if (input == yesLabel)
+            {
+                state.ConfirmDelete = true;
+            }
+            else if (input == noLabel)
+            {
+                await this.ClearStateAsync(message, cancellationToken);
+                await client.SendMessageAsync(
+                    localizer["DeletionCancelled"],
+                    chatId: message.Chat.Id,
+                    parseMode: FormatStyles.HTML,
+                    replyParameters: new()
+                    {
+                        AllowSendingWithoutReply = true,
+                        MessageId = message.MessageId,
+                    },
+                    cancellationToken: cancellationToken
+                );
+                return;
+            }
+            else
             {
                 await client.SendMessageAsync(
                     localizer["ApiKeyConfirmDelete"],
@@ -80,30 +99,6 @@ sealed class DeleteApiKeyHandler(
                     cancellationToken: cancellationToken
                 );
                 return;
-            }
-            else if (input == yesLabel)
-            {
-                state.ConfirmDelete = true;
-            }
-            else if (input == noLabel)
-            {
-                await this.ClearStateAsync(message, cancellationToken);
-                await client.SendMessageAsync(
-                    localizer["DeletionCancelled"],
-                    chatId: message.Chat.Id,
-                    parseMode: FormatStyles.HTML,
-                    replyParameters: new()
-                    {
-                        AllowSendingWithoutReply = true,
-                        MessageId = message.MessageId,
-                    },
-                    cancellationToken: cancellationToken
-                );
-                return;
-            }
-            else
-            {
-                goto askAgain;
             }
         }
 
