@@ -4,4 +4,7 @@
     <Project Path="src/Core/SauceNAO.Core.csproj" />
     <Project Path="src/Infrastructure/SauceNAO.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/SauceNAO.Tests/SauceNAO.Tests.csproj" />
+  </Folder>
 </Solution>

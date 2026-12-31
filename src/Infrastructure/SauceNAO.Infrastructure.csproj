@@ -1,5 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <InternalsVisibleTo Include="SauceNAO.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Core\SauceNAO.Core.csproj" />
   </ItemGroup>
   <ItemGroup>

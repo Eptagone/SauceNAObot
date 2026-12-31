@@ -17,6 +17,9 @@
     <EmbeddedResource Include="**\*.restext" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="SauceNAO.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Core\SauceNAO.Core.csproj" />
     <ProjectReference Include="..\Infrastructure\SauceNAO.Infrastructure.csproj" />
   </ItemGroup>
