@@ -35,7 +35,7 @@ sealed class SauceHistoryExplorer(
         var offset = string.IsNullOrEmpty(inlineQuery.Offset) ? 0 : int.Parse(inlineQuery.Offset);
         var items = await historyRepository.SearchAsync(
             inlineQuery.From.Id,
-            string.Join(' ', inlineQuery.Query),
+            inlineQuery.Query,
             10,
             offset,
             cancellationToken

@@ -12,8 +12,6 @@ sealed class SearchHistoryRepository(SnaoDbContext context)
     : RepositoryBase<SearchRecord>(context),
         ISearchHistoryRepository
 {
-    private const string LIKE_WILDCARD_CHARS = "_%|*+?[](){}.";
-
     public Task<SearchRecord?> FirstWithMediaAndSimilarityAsync(
         long userId,
         int mediaId,
@@ -43,14 +41,13 @@ sealed class SearchHistoryRepository(SnaoDbContext context)
             .Where(s => s.User.UserId == userId);
         if (!string.IsNullOrEmpty(searchTerm))
         {
-            string cleanSearchTerm = searchTerm;
-            foreach (var c in LIKE_WILDCARD_CHARS)
-            {
-                cleanSearchTerm = cleanSearchTerm.Replace(c.ToString(), $"\\{c}");
-            }
+            string cleanSearchTerm = searchTerm
+                .Replace("\\", "\\\\")
+                .Replace("%", "\\%")
+                .Replace("_", "\\_");
             cleanSearchTerm = string.Join(
                 ' ',
-                cleanSearchTerm.Split(' ').Where(s => !string.IsNullOrEmpty(s))
+                cleanSearchTerm.Split(' ', StringSplitOptions.RemoveEmptyEntries)
             );
             cleanSearchTerm = "%" + cleanSearchTerm.Replace(" ", "% %") + "%";
 
@@ -58,7 +55,13 @@ sealed class SearchHistoryRepository(SnaoDbContext context)
                 record.Media.Sauces.Any(s => s.Similarity >= record.Similarity)
                 && record.Media.Sauces.Any(s =>
                     EF.Functions.ILike(
-                        s.Title + " " + s.Author + " " + s.Characters + " " + s.Material,
+                        (s.Title ?? "")
+                            + " "
+                            + (s.Author ?? "")
+                            + " "
+                            + (s.Characters ?? "")
+                            + " "
+                            + (s.Material ?? ""),
                         cleanSearchTerm
                     )
                 )

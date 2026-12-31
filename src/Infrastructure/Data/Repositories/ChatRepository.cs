@@ -13,15 +13,15 @@ sealed class ChatRepository(SnaoDbContext context)
         IChatRepository
 {
     /// <inheritdoc/>
-    public Task<ChatEntity> UpsertFromMessageAsync(
+    public async Task<ChatEntity> UpsertFromMessageAsync(
         Message message,
         CancellationToken cancellationToken
     )
     {
         var chatId = message.MigrateFromChatId ?? message.Chat.Id;
-        var groupEntity = context
+        var groupEntity = await context
             .Groups.AsNoTrackingWithIdentityResolution()
-            .SingleOrDefault(g => g.ChatId == chatId);
+            .SingleOrDefaultAsync(g => g.ChatId == chatId, cancellationToken);
 
         if (groupEntity is null)
         {
@@ -29,15 +29,26 @@ sealed class ChatRepository(SnaoDbContext context)
             {
                 Username = message.Chat.Username,
             };
-            return this.InsertAsync(groupEntity, cancellationToken);
+            return await this.InsertAsync(groupEntity, cancellationToken);
         }
 
-        if (message.MigrateToChatId is not null)
+        var changed = false;
+        if (message.MigrateToChatId is not null && groupEntity.ChatId != message.MigrateToChatId)
         {
             groupEntity.ChatId = (long)message.MigrateToChatId;
+            changed = true;
         }
-        groupEntity.Title = message.Chat.Title!;
-        groupEntity.Username = message.Chat.Username;
-        return this.UpdateAsync(groupEntity, cancellationToken);
+        if (groupEntity.Title != message.Chat.Title!)
+        {
+            groupEntity.Title = message.Chat.Title!;
+            changed = true;
+        }
+        if (groupEntity.Username != message.Chat.Username)
+        {
+            groupEntity.Username = message.Chat.Username;
+            changed = true;
+        }
+
+        return changed ? await this.UpdateAsync(groupEntity, cancellationToken) : groupEntity;
     }
 }

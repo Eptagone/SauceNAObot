@@ -32,11 +32,16 @@ sealed class MediaFileRepository(SnaoDbContext context)
         [Optional] CancellationToken cancellationToken
     )
     {
+        await using var transaction = await context.Database.BeginTransactionAsync(
+            cancellationToken
+        );
         // Clear search history for the given media before updating
         await context
             .SearchRecords.Where(s => s.Media.Id == entity.Id)
             .ExecuteDeleteAsync(cancellationToken);
         // Update
-        return await base.UpdateAsync(entity, cancellationToken);
+        var updated = await base.UpdateAsync(entity, cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+        return updated;
     }
 }

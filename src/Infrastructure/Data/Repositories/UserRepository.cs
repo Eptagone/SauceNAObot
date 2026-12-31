@@ -12,11 +12,15 @@ sealed class UserRepository(SnaoDbContext context)
     : RepositoryBase<UserEntity>(context),
         IUserRepository
 {
-    public Task<UserEntity> UpsertAsync(User user, bool isDm, CancellationToken cancellationToken)
+    public async Task<UserEntity> UpsertAsync(
+        User user,
+        bool isDm,
+        CancellationToken cancellationToken
+    )
     {
-        var userEntity = context
+        var userEntity = await context
             .Users.AsNoTrackingWithIdentityResolution()
-            .SingleOrDefault(u => u.UserId == user.Id);
+            .SingleOrDefaultAsync(u => u.UserId == user.Id, cancellationToken);
         if (userEntity is null)
         {
             userEntity = new UserEntity(user.Id, user.FirstName)
@@ -26,21 +30,37 @@ sealed class UserRepository(SnaoDbContext context)
                 LanguageCode = user.LanguageCode,
                 HasStartedDm = isDm,
             };
-            return this.InsertAsync(userEntity, cancellationToken);
+            return await this.InsertAsync(userEntity, cancellationToken);
         }
 
-        userEntity.Username = user.Username;
-        userEntity.FirstName = user.FirstName;
-        userEntity.LastName = user.LastName;
-        if (!userEntity.UseFixedLanguage)
+        var changed = false;
+        if (userEntity.Username != user.Username)
+        {
+            userEntity.Username = user.Username;
+            changed = true;
+        }
+        if (userEntity.FirstName != user.FirstName)
+        {
+            userEntity.FirstName = user.FirstName;
+            changed = true;
+        }
+        if (userEntity.LastName != user.LastName)
+        {
+            userEntity.LastName = user.LastName;
+            changed = true;
+        }
+        if (!userEntity.UseFixedLanguage && userEntity.LanguageCode != user.LanguageCode)
         {
             userEntity.LanguageCode = user.LanguageCode;
+            changed = true;
         }
-        if (userEntity.HasStartedDm == false && isDm)
+        if (!userEntity.HasStartedDm && isDm)
         {
             userEntity.HasStartedDm = true;
+            changed = true;
         }
-        return this.UpdateAsync(userEntity, cancellationToken);
+
+        return changed ? await this.UpdateAsync(userEntity, cancellationToken) : userEntity;
     }
 
     public async Task<IReadOnlyDictionary<string, int>> GetLanguageCodesAsync(

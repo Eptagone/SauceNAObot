@@ -2,6 +2,8 @@
 // Licensed under the GNU General Public License v3.0, See LICENCE in the project root for license information.
 
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Web;
 using Microsoft.Extensions.Caching.Distributed;
@@ -32,12 +34,11 @@ class SauceNAOClient(HttpClient httpClient, IDistributedCache cache) : ISauceNAO
         CancellationToken cancellationToken = default
     )
     {
-        var stream = await this.SendSearchRequestAsync(
+        var resultPayload = await this.SendSearchRequestAsync(
             url,
             new(OutputType.JsonApi, apiKey),
             cancellationToken
         );
-        var resultPayload = await DeserializeAsync(stream, cancellationToken);
         if (resultPayload.Results is null)
         {
             throw new SauceNAOException("No results found");
@@ -83,36 +84,30 @@ class SauceNAOClient(HttpClient httpClient, IDistributedCache cache) : ISauceNAO
         CancellationToken cancellationToken = default
     )
     {
-        var cacheKey = $"snao_client/apikey-is-premium/{apikey}";
+        var keyHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(apikey)));
+        var cacheKey = $"snao_client/apikey-is-premium/{keyHash}";
         try
         {
             var item = await cache.GetAsync(cacheKey, cancellationToken);
-            SnaoApiResponse response;
-            if (item is null)
+            if (item is { Length: > 0 })
             {
-                using var stream = await this.SendSearchRequestAsync(
-                    SAUCENAO_BANNER_URL,
-                    new SearchOptions(OutputType.JsonApi, apikey),
-                    cancellationToken
-                );
-                response = await DeserializeAsync(stream, cancellationToken);
-                using var ms = new MemoryStream();
-                await stream.CopyToAsync(ms, cancellationToken);
-                item = ms.ToArray();
-                await cache.SetAsync(
-                    cacheKey,
-                    item,
-                    new() { AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30) },
-                    cancellationToken
-                );
-            }
-            else
-            {
-                var stream = new MemoryStream(item);
-                response = await DeserializeAsync(stream, cancellationToken);
+                return item[0] == 1;
             }
 
-            return response.Header.AccountType == 2;
+            var response = await this.SendSearchRequestAsync(
+                SAUCENAO_BANNER_URL,
+                new SearchOptions(OutputType.JsonApi, apikey),
+                cancellationToken
+            );
+            var isPremium = response.Header.AccountType == 2;
+            await cache.SetAsync(
+                cacheKey,
+                [isPremium ? (byte)1 : (byte)0],
+                new() { AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(30) },
+                cancellationToken
+            );
+
+            return isPremium;
         }
         catch (SauceNAOException)
         {
@@ -124,7 +119,7 @@ class SauceNAOClient(HttpClient httpClient, IDistributedCache cache) : ISauceNAO
         }
     }
 
-    public async Task<Stream> SendSearchRequestAsync(
+    private async Task<SnaoApiResponse> SendSearchRequestAsync(
         string url,
         SearchOptions options,
         CancellationToken cancellationToken
@@ -164,13 +159,18 @@ class SauceNAOClient(HttpClient httpClient, IDistributedCache cache) : ISauceNAO
             parameters["hide"] = options.Hide.Value.ToString("d");
         }
 
-        var request = new HttpRequestMessage(HttpMethod.Get, $"search.php?{parameters}");
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"search.php?{parameters}");
 
         try
         {
-            var response = await httpClient.SendAsync(request, cancellationToken);
+            using var response = await httpClient.SendAsync(
+                request,
+                HttpCompletionOption.ResponseHeadersRead,
+                cancellationToken
+            );
             response.EnsureSuccessStatusCode();
-            return await response.Content.ReadAsStreamAsync(cancellationToken);
+            await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+            return await DeserializeAsync(stream, cancellationToken);
         }
         catch (HttpRequestException exp)
         {
@@ -187,7 +187,7 @@ class SauceNAOClient(HttpClient httpClient, IDistributedCache cache) : ISauceNAO
             }
 
             throw new SauceNAOException(
-                $"The SauceNAO API returned an error (${exp.StatusCode}): {exp.Message}",
+                $"The SauceNAO API returned an error ({exp.StatusCode}): {exp.Message}",
                 innerException: exp
             );
         }

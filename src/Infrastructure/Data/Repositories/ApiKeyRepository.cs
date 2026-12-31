@@ -33,19 +33,19 @@ sealed class ApiKeyRepository(SnaoDbContext context)
     {
         context.Attach(user);
         user.ApiKeys.Add(entity);
-        var value = await this.InsertAsync(entity, cancellationToken);
-        context.Entry(entity).State = EntityState.Detached;
+        var value = await base.InsertAsync(entity, cancellationToken);
+        context.Entry(user).State = EntityState.Detached;
         return value;
     }
 
-    public override Task<ApiKey> InsertAsync(
+    public override async Task<ApiKey> InsertAsync(
         ApiKey entity,
         [Optional] CancellationToken cancellationToken
     )
     {
         context.Attach(entity.Owner);
-        var value = base.InsertAsync(entity, cancellationToken);
-        context.Entry(entity).State = EntityState.Detached;
+        var value = await base.InsertAsync(entity, cancellationToken);
+        context.Entry(entity.Owner).State = EntityState.Detached;
         return value;
     }
 }
