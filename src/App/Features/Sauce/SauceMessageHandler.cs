@@ -4,36 +4,29 @@
 using SauceNAO.Core.Exceptions.Media;
 using SauceNAO.Core.Services;
 using Telegram.BotAPI;
-using Telegram.BotAPI.AvailableMethods;
 using Telegram.BotAPI.AvailableTypes;
 
 namespace SauceNAO.App.Features.Sauce;
 
 [Priority(2)]
 sealed class SauceMessageHandler(
-    ITelegramBotClient client,
+    IBotInfoProvider botInfo,
     IMediaExtractor mediaExtractor,
     ISauceHandler sauceHandler
 ) : IMessageHandler
 {
-    private static string? BotUsername;
     private static readonly string[] Keywords = ["sauce", "source", "salsa", "snao", "saucenao"];
 
     public async Task<bool> TryHandleAsync(Message message, CancellationToken cancellationToken)
     {
-        // Get the bot username if not already set
-        if (string.IsNullOrEmpty(BotUsername))
-        {
-            var me = await client.GetMeAsync(cancellationToken);
-            BotUsername = me.Username;
-        }
+        var botUsername = await botInfo.GetUsernameAsync(cancellationToken);
 
         if (message.Chat.Type == ChatTypes.Private || message.ForwardOrigin is null)
         {
             if (
                 message
                     .Text?.Split(' ')
-                    .Any(w => w == $"/{BotUsername}" || Keywords.Contains(w.ToLowerInvariant()))
+                    .Any(w => w == $"/{botUsername}" || Keywords.Contains(w.ToLowerInvariant()))
                 is true
             )
             {
@@ -47,7 +40,7 @@ sealed class SauceMessageHandler(
         if (message.Chat.Type == ChatTypes.Private)
         {
             // Ignore messages sent by the bot
-            if (message.ViaBot?.Username == BotUsername)
+            if (message.ViaBot?.Username == botUsername)
             {
                 return false;
             }

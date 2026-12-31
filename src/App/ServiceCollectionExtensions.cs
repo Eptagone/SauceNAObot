@@ -100,10 +100,12 @@ static class ServiceCollectionExtensions
         });
 
         // Register core services
+        services.AddSingleton<IBotInfoProvider, BotInfoProvider>();
         services.AddSingleton<IFrameExtractor, FrameExtractor>();
         services.AddScoped<IStateManager, StateManager>();
         services.AddScoped<IContextProvider, ContextProvider>();
         services.AddScoped<IMediaExtractor, MediaExtractor>();
+        services.AddHttpClient(nameof(MediaUrlGenerator));
         services.AddScoped<IMediaUrlGenerator, MediaUrlGenerator>();
         services.AddScoped<ISauceHandler, SauceHandler>();
 
@@ -111,7 +113,7 @@ static class ServiceCollectionExtensions
         services.AddInternalHandlers<IInlineQueryHandler>();
         services.AddInternalHandlers<IMessageExceptionHandler>();
         services.AddInternalHandlers<IUserStateHandler>();
-        services.AddInternalHandlers<ICommandHandler>();
+        services.AddCommandHandlers();
         services.AddInternalHandlers<IMessageHandler>();
         services.AddScoped<IUpdateHandler, UpdateHandler>();
 
@@ -125,6 +127,23 @@ static class ServiceCollectionExtensions
         services.AddHostedService<SetupWorker>();
         services.AddHostedService<LongPollingWorker>();
 
+        return services;
+    }
+
+    private static IServiceCollection AddCommandHandlers(this IServiceCollection services)
+    {
+        var commandTypes = Assembly
+            .GetExecutingAssembly()
+            .GetTypes()
+            .Where(t => t.IsClass && !t.IsAbstract && t.IsAssignableTo(typeof(ICommandHandler)))
+            .ToArray();
+
+        foreach (var type in commandTypes)
+        {
+            services.AddScoped(type);
+        }
+
+        services.AddSingleton(new CommandRegistry(commandTypes));
         return services;
     }
 

@@ -3,7 +3,6 @@
     <UserSecretsId>f9230e03-09d7-4344-9115-7c9eab4df45a</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Castle.Core" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>

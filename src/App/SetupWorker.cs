@@ -2,7 +2,6 @@
 // Licensed under the GNU General Public License v3.0, See LICENCE in the project root for license information.
 
 using System.Reflection;
-using Castle.Core.Internal;
 using Microsoft.Extensions.Options;
 using SauceNAO.Core.Configuration;
 using SauceNAO.Core.Services;
@@ -57,9 +56,14 @@ sealed class SetupWorker(
                 new List<SetMyCommandsArgs>(),
                 (acc, t) =>
                 {
-                    var attr = t.GetAttribute<BotCommandAttribute>();
+                    if (t.GetCustomAttribute<BotCommandAttribute>(inherit: false) is not { } attr)
+                    {
+                        return acc;
+                    }
                     var command = new BotCommand(attr.Command, attr.Description);
-                    var visibility = t.GetAttribute<BotCommandVisibilityAttribute?>()?.Visibility;
+                    var visibility = t.GetCustomAttribute<BotCommandVisibilityAttribute>(
+                        inherit: false
+                    )?.Visibility;
                     // Ignore hidden commands
                     if (visibility?.HasFlag(BotCommandVisibility.Hidden) == true)
                     {
@@ -88,7 +92,9 @@ sealed class SetupWorker(
                         scopes.Add(null);
                     }
 
-                    var translations = t.GetAttributes<LocalizedBotCommandAttribute>()
+                    var translations = t.GetCustomAttributes<LocalizedBotCommandAttribute>(
+                        inherit: false
+                    )
                         .Select(a => new
                         {
                             a.LanguageCode,
