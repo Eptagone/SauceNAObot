@@ -38,7 +38,10 @@ public class RepositoryTests
         }
     }
 
-    private static async Task<(SqliteConnection Connection, TestSnaoDbContext Context)> CreateDbAsync()
+    private static async Task<(
+        SqliteConnection Connection,
+        TestSnaoDbContext Context
+    )> CreateDbAsync()
     {
         var connection = new SqliteConnection("DataSource=:memory:");
         await connection.OpenAsync();

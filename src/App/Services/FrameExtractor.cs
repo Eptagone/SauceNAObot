@@ -18,11 +18,7 @@ sealed class FrameExtractor(IOptions<FilesConfiguration> options) : IFrameExtrac
     private readonly string ffmpegPath = options.Value.FFmpegPath ?? "ffmpeg";
 
     /// <inheritdoc/>
-    public async Task ExtractAsync(
-        string input,
-        string output,
-        CancellationToken cancellationToken
-    )
+    public async Task ExtractAsync(string input, string output, CancellationToken cancellationToken)
     {
         using Process convtask = new();
         convtask.StartInfo.FileName = this.ffmpegPath;

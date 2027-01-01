@@ -93,8 +93,8 @@ sealed class SetupWorker(
                     }
 
                     var translations = t.GetCustomAttributes<LocalizedBotCommandAttribute>(
-                        inherit: false
-                    )
+                            inherit: false
+                        )
                         .Select(a => new
                         {
                             a.LanguageCode,

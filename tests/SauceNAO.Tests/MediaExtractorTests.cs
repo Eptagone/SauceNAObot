@@ -55,9 +55,24 @@ public class MediaExtractorTests
         {
             Photo =
             [
-                new PhotoSize { FileUniqueId = "u1", FileId = "small", FileSize = 10_000 },
-                new PhotoSize { FileUniqueId = "u2", FileId = "medium", FileSize = 500_000 },
-                new PhotoSize { FileUniqueId = "u3", FileId = "huge", FileSize = OverLimitBytes },
+                new PhotoSize
+                {
+                    FileUniqueId = "u1",
+                    FileId = "small",
+                    FileSize = 10_000,
+                },
+                new PhotoSize
+                {
+                    FileUniqueId = "u2",
+                    FileId = "medium",
+                    FileSize = 500_000,
+                },
+                new PhotoSize
+                {
+                    FileUniqueId = "u3",
+                    FileId = "huge",
+                    FileSize = OverLimitBytes,
+                },
             ],
         };
 
@@ -77,7 +92,12 @@ public class MediaExtractorTests
         {
             Photo =
             [
-                new PhotoSize { FileUniqueId = "u1", FileId = "huge", FileSize = OverLimitBytes },
+                new PhotoSize
+                {
+                    FileUniqueId = "u1",
+                    FileId = "huge",
+                    FileSize = OverLimitBytes,
+                },
             ],
         };
 
@@ -269,7 +289,15 @@ public class MediaExtractorTests
         var replyOk = new Message
         {
             MessageId = 5,
-            Photo = [new PhotoSize { FileUniqueId = "ru1", FileId = "rf1", FileSize = 1_000 }],
+            Photo =
+            [
+                new PhotoSize
+                {
+                    FileUniqueId = "ru1",
+                    FileId = "rf1",
+                    FileSize = 1_000,
+                },
+            ],
         };
         var cmdOk = new Message { MessageId = 6, ReplyToMessage = replyOk };
 

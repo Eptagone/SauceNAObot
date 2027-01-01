@@ -12,26 +12,26 @@ public class SauceNAOClientTests
 {
     private static string BuildResponseJson(string accountType) =>
         $$"""
-        {
-          "header": {
-            "user_id": "1",
-            "account_type": "{{accountType}}",
-            "short_limit": "20",
-            "long_limit": "300",
-            "long_remaining": 299,
-            "short_remaining": 19,
-            "status": 0,
-            "results_requested": 6,
-            "index": {},
-            "search_depth": "128",
-            "minimum_similarity": 50.0,
-            "query_image_display": "banner.gif",
-            "query_image": "banner.gif",
-            "results_returned": 0
-          },
-          "results": []
-        }
-        """;
+            {
+              "header": {
+                "user_id": "1",
+                "account_type": "{{accountType}}",
+                "short_limit": "20",
+                "long_limit": "300",
+                "long_remaining": 299,
+                "short_remaining": 19,
+                "status": 0,
+                "results_requested": 6,
+                "index": {},
+                "search_depth": "128",
+                "minimum_similarity": 50.0,
+                "query_image_display": "banner.gif",
+                "query_image": "banner.gif",
+                "results_returned": 0
+              },
+              "results": []
+            }
+            """;
 
     [Test]
     [Arguments("2", true)]

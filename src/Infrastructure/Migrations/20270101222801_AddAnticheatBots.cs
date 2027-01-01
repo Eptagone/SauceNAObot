@@ -16,13 +16,29 @@ namespace SauceNAO.Infrastructure.Migrations
                 name: "anticheat_bots",
                 columns: table => new
                 {
-                    id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    id = table
+                        .Column<int>(type: "integer", nullable: false)
+                        .Annotation(
+                            "Npgsql:ValueGenerationStrategy",
+                            NpgsqlValueGenerationStrategy.IdentityByDefaultColumn
+                        ),
                     group_id = table.Column<int>(type: "integer", nullable: false),
                     bot_user_id = table.Column<long>(type: "bigint", nullable: true),
-                    bot_username = table.Column<string>(type: "character varying(32)", maxLength: 32, nullable: false),
-                    created_at = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()"),
-                    updated_at = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false, defaultValueSql: "now()")
+                    bot_username = table.Column<string>(
+                        type: "character varying(32)",
+                        maxLength: 32,
+                        nullable: false
+                    ),
+                    created_at = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false,
+                        defaultValueSql: "now()"
+                    ),
+                    updated_at = table.Column<DateTimeOffset>(
+                        type: "timestamp with time zone",
+                        nullable: false,
+                        defaultValueSql: "now()"
+                    ),
                 },
                 constraints: table =>
                 {
@@ -32,19 +48,23 @@ namespace SauceNAO.Infrastructure.Migrations
                         column: x => x.group_id,
                         principalTable: "groups",
                         principalColumn: "id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "ix_anticheat_bots_group_id_bot_user_id",
                 table: "anticheat_bots",
-                columns: new[] { "group_id", "bot_user_id" });
+                columns: new[] { "group_id", "bot_user_id" }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "ix_anticheat_bots_group_id_bot_username",
                 table: "anticheat_bots",
                 columns: new[] { "group_id", "bot_username" },
-                unique: true);
+                unique: true
+            );
 
             migrationBuilder.Sql(
                 @"CREATE TRIGGER ""update_anticheat_bots_timestamp""
@@ -62,8 +82,7 @@ namespace SauceNAO.Infrastructure.Migrations
                 @"DROP TRIGGER IF EXISTS ""update_anticheat_bots_timestamp"" ON ""anticheat_bots"";"
             );
 
-            migrationBuilder.DropTable(
-                name: "anticheat_bots");
+            migrationBuilder.DropTable(name: "anticheat_bots");
         }
     }
 }

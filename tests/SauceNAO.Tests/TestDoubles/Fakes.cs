@@ -90,7 +90,13 @@ sealed class FakeTelegramBotClient : ITelegramBotClient
         }
         if (typeof(TResult) == typeof(Message))
         {
-            return (TResult)(object)new Message { MessageId = 999, Chat = new Chat { Id = 1 } };
+            return (TResult)
+                (object)
+                    new Message
+                    {
+                        MessageId = 999,
+                        Chat = new Chat { Id = 1 },
+                    };
         }
         if (typeof(TResult) == typeof(IEnumerable<Update>))
         {
@@ -369,11 +375,7 @@ sealed class FakeUserRepository : IUserRepository
         CancellationToken cancellationToken = default
     ) => Task.FromResult(entity);
 
-    public Task<UserEntity> UpsertAsync(
-        User user,
-        bool isDm,
-        CancellationToken cancellationToken
-    )
+    public Task<UserEntity> UpsertAsync(User user, bool isDm, CancellationToken cancellationToken)
     {
         this.UpsertCount++;
         return Task.FromResult(

@@ -53,9 +53,9 @@ public class AnticheatTests
     {
         var factory = CreateFactory();
         var cultureContext = new CultureContext();
-        var repo = new FakeAnticheatBotRepository(
-            [new AnticheatBot("waifugamebot") { GroupId = 0, BotUserId = null }]
-        );
+        var repo = new FakeAnticheatBotRepository([
+            new AnticheatBot("waifugamebot") { GroupId = 0, BotUserId = null },
+        ]);
         var botClient = new FakeTelegramBotClient();
         var service = new AnticheatService(
             new FakeContextProvider(cultureContext),
@@ -190,7 +190,15 @@ public class AnticheatTests
         {
             MessageId = 49,
             Chat = request.Chat,
-            Photo = [new PhotoSize { FileUniqueId = "u1", FileId = "f1", FileSize = 100 }],
+            Photo =
+            [
+                new PhotoSize
+                {
+                    FileUniqueId = "u1",
+                    FileId = "f1",
+                    FileSize = 100,
+                },
+            ],
         };
         await tempCommand.InvokeAsync(
             CreateGroupMessage(text: "/temp", replyTo: botPhotoMsg),
@@ -264,7 +272,9 @@ public class AnticheatTests
             default
         );
         await Assert.That(repo.Bots.Count).IsEqualTo(2);
-        await Assert.That(repo.Bots.Single(b => b.BotUsername == "animequizbot").BotUserId).IsEqualTo(555);
+        await Assert
+            .That(repo.Bots.Single(b => b.BotUsername == "animequizbot").BotUserId)
+            .IsEqualTo(555);
 
         // Invalid username rejected
         await command.InvokeAsync(CreateGroupMessage(fromId: 1), ["add", "@notabotuser"], default);

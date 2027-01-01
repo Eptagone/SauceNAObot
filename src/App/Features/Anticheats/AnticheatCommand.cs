@@ -70,7 +70,12 @@ sealed partial class AnticheatCommand(
         switch (action)
         {
             case "add":
-                await this.HandleAddAsync(message, group, args.Skip(1).ToArray(), cancellationToken);
+                await this.HandleAddAsync(
+                    message,
+                    group,
+                    args.Skip(1).ToArray(),
+                    cancellationToken
+                );
                 break;
 
             case "remove":

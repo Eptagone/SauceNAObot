@@ -144,7 +144,10 @@ sealed class ApiKeyCommand(
                         else
                         {
                             await client.SendMessageAsync(
-                                localizer["ApiKeyDetail", HtmlTextFormatter.EncodeHtmlCharacters(value)],
+                                localizer[
+                                    "ApiKeyDetail",
+                                    HtmlTextFormatter.EncodeHtmlCharacters(value)
+                                ],
                                 chatId: message.Chat.Id,
                                 parseMode: FormatStyles.HTML,
                                 replyParameters: new()
