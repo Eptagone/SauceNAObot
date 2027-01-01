@@ -12,6 +12,7 @@ using SauceNAO.Core.Configuration;
 using SauceNAO.Core.Exceptions;
 using SauceNAO.Core.Services;
 using SauceNAO.Infrastructure;
+using SauceNAO.Infrastructure.Http;
 using Telegram.BotAPI;
 
 namespace SauceNAO.App;
@@ -58,16 +59,21 @@ static class ServiceCollectionExtensions
         IConfiguration configuration
     )
     {
-        // Bind the options from the configuration
-        services.Configure<AppConfiguration>(options =>
-            configuration.GetSection(AppConfiguration.SectionName).Bind(options)
-        );
-        services.Configure<BotConfiguration>(options =>
-            configuration.GetSection(BotConfiguration.SectionName).Bind(options)
-        );
-        services.Configure<FilesConfiguration>(options =>
-            configuration.GetSection(FilesConfiguration.SectionName).Bind(options)
-        );
+        // Bind and validate options from the configuration at startup
+        services.AddSingleton<IValidateOptions<AppConfiguration>, AppConfigurationValidator>();
+        services.AddSingleton<IValidateOptions<BotConfiguration>, BotConfigurationValidator>();
+        services
+            .AddOptions<AppConfiguration>()
+            .Bind(configuration.GetSection(AppConfiguration.SectionName))
+            .ValidateOnStart();
+        services
+            .AddOptions<BotConfiguration>()
+            .Bind(configuration.GetSection(BotConfiguration.SectionName))
+            .ValidateOnStart();
+        services
+            .AddOptions<FilesConfiguration>()
+            .Bind(configuration.GetSection(FilesConfiguration.SectionName))
+            .ValidateOnStart();
 
         // Configure the Telegram bot client
         services
@@ -105,7 +111,12 @@ static class ServiceCollectionExtensions
         services.AddScoped<IStateManager, StateManager>();
         services.AddScoped<IContextProvider, ContextProvider>();
         services.AddScoped<IMediaExtractor, MediaExtractor>();
-        services.AddHttpClient(nameof(MediaUrlGenerator));
+        services
+            .AddHttpClient(
+                nameof(MediaUrlGenerator),
+                client => client.Timeout = TimeSpan.FromSeconds(30)
+            )
+            .AddHttpMessageHandler<TransientHttpRetryHandler>();
         services.AddScoped<IMediaUrlGenerator, MediaUrlGenerator>();
         services.AddScoped<IAnticheatService, AnticheatService>();
         services.AddScoped<ISauceHandler, SauceHandler>();

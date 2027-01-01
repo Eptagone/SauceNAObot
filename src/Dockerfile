@@ -38,4 +38,6 @@ WORKDIR /app
 ENV ASPNETCORE_HTTP_PORTS=8080
 COPY --from=publish --chown=$APP_UID:$APP_UID /app/publish .
 USER $APP_UID
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD wget -qO- http://localhost:8080/health >/dev/null 2>&1 || exit 1
 ENTRYPOINT ["dotnet", "SauceNAO.App.dll"]

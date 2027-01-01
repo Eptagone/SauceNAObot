@@ -11,5 +11,6 @@ builder.Services.AddSauceNaoServices(builder.Configuration);
 var app = builder.Build();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 app.MapGet("/", () => "SauceNAO bot.");
 app.Run();

@@ -26,7 +26,7 @@ public sealed record BotConfiguration
 
     /// <summary>
     /// The secret token used to configure the webhook. If not set, the bot will use long polling.
-    /// </summary>f
+    /// </summary>
     public string? SecretToken { get; set; }
 
     /// <summary>
