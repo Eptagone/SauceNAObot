@@ -32,8 +32,10 @@ ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "./SauceNAO.App.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM dotnet-runtime AS runtime
-USER root
+RUN groupadd --gid $APP_UID app \
+    && useradd --uid $APP_UID --gid $APP_UID --create-home --shell /usr/sbin/nologin app
 WORKDIR /app
-ENV ASPNETCORE_HTTP_PORTS=80
-COPY --from=publish /app/publish .
+ENV ASPNETCORE_HTTP_PORTS=8080
+COPY --from=publish --chown=$APP_UID:$APP_UID /app/publish .
+USER $APP_UID
 ENTRYPOINT ["dotnet", "SauceNAO.App.dll"]

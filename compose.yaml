@@ -9,7 +9,7 @@ services:
     environment:
       # PORT:
       ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_HTTP_PORTS: 80
+      ASPNETCORE_HTTP_PORTS: 8080
       APP__APPLICATIONURL:
       APP__SUPPORTCHATINVITATIONLINK:
       CONNECTIONSTRINGS__DEFAULT: # "Server=db;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
@@ -20,7 +20,7 @@ services:
       # TELEGRAMBOT__SERVERADDRESS: http://local-bot-api-server:8081
       FILES__FFMPEGPATH:
     ports:
-      - ${PORT:-80}:80
+      - ${PORT:-8080}:8080
     # depends_on:
     #   - db
     #   - cache
