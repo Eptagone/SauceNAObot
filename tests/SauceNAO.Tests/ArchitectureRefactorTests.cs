@@ -62,6 +62,12 @@ public class ArchitectureRefactorTests
         await Assert.That(registry.TryGetCommandType("source", out var aliasType)).IsTrue();
         await Assert.That(aliasType).IsEqualTo(typeof(SauceCommand));
 
+        await Assert.That(registry.TryGetCommandType("salsa", out var salsaType)).IsTrue();
+        await Assert.That(salsaType).IsEqualTo(typeof(SauceCommand));
+
+        await Assert.That(registry.TryGetCommandType("historial", out var historyType)).IsTrue();
+        await Assert.That(historyType).IsEqualTo(typeof(HistoryCommand));
+
         await Assert.That(registry.TryGetCommandType("ayuda", out var helpAliasType)).IsTrue();
         await Assert.That(helpAliasType).IsEqualTo(typeof(HelpCommand));
 

@@ -9,7 +9,7 @@ using Telegram.BotAPI.Extensions.Commands;
 namespace SauceNAO.App.Features.Sauce;
 
 [
-    BotCommand("sauce", "Look for the image sauce", ["source", "snao", "search"]),
+    BotCommand("sauce", "Look for the image sauce", ["source", "snao", "search", "salsa"]),
     LocalizedBotCommand("es", "salsa", "Buscar la salsa de la imagen"),
 ]
 class SauceCommand(IMediaExtractor mediaExtractor, ISauceHandler handler) : ICommandHandler

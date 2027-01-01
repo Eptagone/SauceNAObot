@@ -12,7 +12,7 @@ using Telegram.BotAPI.Extensions.Commands;
 
 namespace SauceNAO.App.Features.Sauce;
 
-[BotCommand("history", "Manage your found sauces")]
+[BotCommand("history", "Manage your found sauces", ["historial"])]
 [BotCommandVisibility(BotCommandVisibility.PrivateChats)]
 [LocalizedBotCommand("es", "historial", "Administrar tus salsas encontradas")]
 class HistoryCommand(
