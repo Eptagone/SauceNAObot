@@ -2,11 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
   "version": "3.0.0",
   "settings": {
-    "width": 2000,
-    "height": 2000,
-    "scrollTop": -245.5177,
-    "scrollLeft": -206.337,
-    "zoomLevel": 0.75,
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 1,
     "show": 508,
     "database": 16,
     "databaseName": "saucenao",
@@ -16,7 +14,6 @@
     "columnNameCase": 2,
     "bracketType": 1,
     "relationshipDataTypeSync": true,
-    "relationshipOptimization": false,
     "columnOrder": [
       1,
       2,
@@ -27,7 +24,7 @@
       64
     ],
     "maxWidthComment": -1,
-    "ignoreSaveSettings": 0
+    "lockSettings": 63
   },
   "doc": {
     "tableIds": [
@@ -35,21 +32,46 @@
       "a49e87bc-284c-4285-a4af-28a449533fd8",
       "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
       "82348341-b666-42bb-b351-6f34e5017e6a",
-      "9e4a8852-d02e-454f-bd6f-7611a67874a1"
+      "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+      "03hiz7iv887bn4ayr9hyzp3gd"
     ],
     "relationshipIds": [
       "1a9990b5-fa37-44de-bb8e-477361173932",
       "f969b501-eff6-4ee3-ad77-6a40c858af4a",
-      "4ef1dd37-0f5d-4bd9-8f0d-6c8aacbdc096"
+      "4ef1dd37-0f5d-4bd9-8f0d-6c8aacbdc096",
+      "03hiz7iv8j3xg7wjca2ewnmmg"
     ],
-    "indexIds": [],
-    "memoIds": []
+    "indexIds": [
+      "03hiz5707rlx8gkt4nok1kped",
+      "03hiz5707rlx8gkt4nwvir9et",
+      "03hiz5707x39q14as52saeaim",
+      "03hiz7iv8j6t1wjsuakkvy0nh",
+      "03hiz7iv8j6t1wjsuauzb55bb"
+    ]
   },
   "collections": {
     "tableEntities": {
+      "03hiz7iv887bn4ayr9hyzp3gd": {
+        "id": "03hiz7iv887bn4ayr9hyzp3gd",
+        "name": "anticheat_bots",
+        "comment": "Represents a bot registered for anti-cheat protection in a group",
+        "columnIds": [
+          "03hiz7iv8dpw5a5k591sl2d7t",
+          "03hiz7iv8dpw5a5k596xx2mb9",
+          "03hiz7iv8dpw5a5k59a0ow9c9",
+          "03hiz7iv8dpw5a5k59dmpgyk0",
+          "03hiz7iv8j6t1wjsuaawr7ses",
+          "03hiz7iv8j6t1wjsuaew1yb3f"
+        ],
+        "ui": {
+          "x": 853.002325,
+          "y": -90.42109999999997,
+          "color": "#E91E63"
+        }
+      },
       "0ffb64ae-f36a-4747-bcc7-83dccb9cf751": {
         "id": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "user",
+        "name": "users",
         "comment": "Represents an user",
         "columnIds": [
           "8a127123-2666-48fc-bab9-799feb9539eb",
@@ -60,82 +82,18 @@
           "e44e398f-6559-4471-85a0-36406af1f817",
           "qYMXlErm8RPkGfeCcWvMz",
           "22c9b49d-cc76-4c29-9f07-54f0249930b8",
-          "0b833f31-3801-469a-9fc8-6aada6f55f10",
-          "5f_jDnrGVkNjnOxLFLFYY",
-          "d34CEH0XbRUIIrf0xCMmV"
-        ],
-        "seqColumnIds": [
-          "8a127123-2666-48fc-bab9-799feb9539eb",
-          "66544f63-e5b8-45f6-9a50-52f65e3be9b5",
-          "963e11a1-7af8-40cf-898d-f0078b2b3438",
-          "4f92cb19-06ca-4375-983f-70c2610a38b4",
-          "986972ca-3b7e-4f9a-861b-1da82ef739bf",
-          "e44e398f-6559-4471-85a0-36406af1f817",
-          "fc331744-590f-4949-9d29-99cd02555857",
-          "qYMXlErm8RPkGfeCcWvMz",
-          "22c9b49d-cc76-4c29-9f07-54f0249930b8",
-          "0b833f31-3801-469a-9fc8-6aada6f55f10",
-          "C6_HKGyTxUxXdn8qYF1br",
           "5f_jDnrGVkNjnOxLFLFYY",
           "d34CEH0XbRUIIrf0xCMmV"
         ],
         "ui": {
-          "x": 39.7498,
-          "y": 52.8788,
-          "zIndex": 1,
-          "widthName": 60,
-          "widthComment": 102,
+          "x": 311.00232500000004,
+          "y": 255.57890000000003,
           "color": "#FFFFFF"
-        },
-        "meta": {
-          "updateAt": 1772400877338,
-          "createAt": 1764129562417
-        }
-      },
-      "a49e87bc-284c-4285-a4af-28a449533fd8": {
-        "id": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "chat",
-        "comment": "Represents a telegram group or channel",
-        "columnIds": [
-          "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531",
-          "8c91f0b8-46ae-4f69-be5b-f276c54f6287",
-          "91bf1a92-36c4-46ed-9585-6b51bf9b68e3",
-          "5847bc5a-b1ab-42f8-8172-d6a9ba3ff724",
-          "8abcd92b-f345-43d4-92e8-2b13ab9708ed",
-          "9f619908-163f-4521-93f3-29105eed6b83",
-          "92e87667-1a18-4887-a3f0-74e7f8085e02",
-          "a5399631-2460-4376-95e1-afb69d516995",
-          "nyuFFNcWTLsixfh4biIks",
-          "xdNW3_TAG6f8GWAQLIpmz"
-        ],
-        "seqColumnIds": [
-          "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531",
-          "8c91f0b8-46ae-4f69-be5b-f276c54f6287",
-          "91bf1a92-36c4-46ed-9585-6b51bf9b68e3",
-          "5847bc5a-b1ab-42f8-8172-d6a9ba3ff724",
-          "8abcd92b-f345-43d4-92e8-2b13ab9708ed",
-          "9f619908-163f-4521-93f3-29105eed6b83",
-          "92e87667-1a18-4887-a3f0-74e7f8085e02",
-          "a5399631-2460-4376-95e1-afb69d516995",
-          "nyuFFNcWTLsixfh4biIks",
-          "xdNW3_TAG6f8GWAQLIpmz"
-        ],
-        "ui": {
-          "x": 969.2595,
-          "y": 283.1213,
-          "zIndex": 2,
-          "widthName": 60,
-          "widthComment": 214,
-          "color": "#3F51B5"
-        },
-        "meta": {
-          "updateAt": 1772400959750,
-          "createAt": 1764129562417
         }
       },
       "21e4a0db-9b72-431a-8144-9a5f66b32a1a": {
         "id": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "api_key",
+        "name": "api_keys",
         "comment": "Represents an API KEY used to make inverse searches using SauceNAO API",
         "columnIds": [
           "b43cd520-0c10-4236-881e-eeeac5ee1c26",
@@ -144,61 +102,15 @@
           "8c0b5beb-0c55-4602-8ade-abc50216cd8d",
           "7118f5d6-d760-44f8-9cb7-9d2824eb607c"
         ],
-        "seqColumnIds": [
-          "b43cd520-0c10-4236-881e-eeeac5ee1c26",
-          "543a679c-c338-494e-918f-b71b2108c5fd",
-          "56730dd1-00b2-4a10-8301-37d12f862856",
-          "8c0b5beb-0c55-4602-8ade-abc50216cd8d",
-          "e08d6171-1351-4662-9a88-05180dfa8576",
-          "1a95937d-2826-4831-94f0-8cfe9db4ba2e",
-          "7118f5d6-d760-44f8-9cb7-9d2824eb607c",
-          "f44a993b-d8a7-40ab-8c10-1e03b675bf2d",
-          "d5ce8775-0447-411f-9da4-e56f32787d12",
-          "CS4e8M3NLaz5SpnlO2EWd"
-        ],
         "ui": {
-          "x": 595.4049,
-          "y": 63.5767,
-          "zIndex": 5,
-          "widthName": 60,
-          "widthComment": 397,
+          "x": 900.002325,
+          "y": 363.57890000000003,
           "color": "#009688"
-        },
-        "meta": {
-          "updateAt": 1768710414107,
-          "createAt": 1764129562417
-        }
-      },
-      "cfda5ab1-db5e-4834-a390-9b54b2d28424": {
-        "id": "cfda5ab1-db5e-4834-a390-9b54b2d28424",
-        "name": "anti_cheat_entry",
-        "comment": "Represents a restriction that prevents users in a group from search images from specific game bots.",
-        "columnIds": [
-          "93d1fcad-99a7-4d41-b2c9-0ad42831fe39",
-          "db98e6ec-f578-4f29-a2b6-e6e3cf170967",
-          "9e413945-2fb4-40f4-b997-c0f6e2a97ab6"
-        ],
-        "seqColumnIds": [
-          "93d1fcad-99a7-4d41-b2c9-0ad42831fe39",
-          "db98e6ec-f578-4f29-a2b6-e6e3cf170967",
-          "9e413945-2fb4-40f4-b997-c0f6e2a97ab6"
-        ],
-        "ui": {
-          "x": 649.7349,
-          "y": 636.2349,
-          "zIndex": 3,
-          "widthName": 88,
-          "widthComment": 527,
-          "color": "#F44336"
-        },
-        "meta": {
-          "updateAt": 1764132817366,
-          "createAt": 1764129562417
         }
       },
       "82348341-b666-42bb-b351-6f34e5017e6a": {
         "id": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "sauce_media",
+        "name": "media_files",
         "comment": "Represents a media element",
         "columnIds": [
           "ecbe003d-fe4f-433d-aa7a-df5d45c720c1",
@@ -212,1244 +124,535 @@
           "wP3POTIDIHjm_D24nT-p3",
           "2e792IC4bWpVGIz5x1qnk"
         ],
-        "seqColumnIds": [
-          "ecbe003d-fe4f-433d-aa7a-df5d45c720c1",
-          "d9553f5b-2d31-45e3-97da-7c75a12ec909",
-          "64f14469-588e-4405-9110-78f37813a15d",
-          "UPcptvsYKKenI_tvN-l0K",
-          "43ed3d94-fb06-49c5-9aee-0a212dfceef1",
-          "ead3a554-f641-4df8-b262-4a35a4828e0d",
-          "a72b6039-d3dd-4e81-bad3-7aee33d3f584",
-          "dhGg7noFSDxqf0tTogZvw",
-          "y2JSGJGoCUPIJWAuNfHIQ",
-          "wP3POTIDIHjm_D24nT-p3",
-          "2e792IC4bWpVGIz5x1qnk"
-        ],
         "ui": {
-          "x": 517.4421,
-          "y": 279.7672,
-          "zIndex": 6,
-          "widthName": 69,
-          "widthComment": 152,
+          "x": 297.00232500000004,
+          "y": 605.5789,
           "color": "#03A9F4"
-        },
-        "meta": {
-          "updateAt": 1772400941092,
-          "createAt": 1764129562417
         }
       },
       "9e4a8852-d02e-454f-bd6f-7611a67874a1": {
         "id": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
-        "name": "search_record",
-        "comment": "",
+        "name": "search_records",
         "columnIds": [
+          "03hiz5707m0zuilzbfi84ge3x",
           "c1bb5214-b454-4ded-bfba-b9ea00b38a92",
           "7b7b6675-7668-4a91-9f57-bc3c64554326",
-          "8b22d6e7-bb29-4f1c-92cb-59d4ea21f798",
-          "c5fdd260-8afa-49a9-a131-e6cbc2736891",
-          "5c7EkP1IgYAH4B46nQ-B3",
-          "3NbNrfhQ-o_oykAQj8xvf"
-        ],
-        "seqColumnIds": [
-          "c1bb5214-b454-4ded-bfba-b9ea00b38a92",
-          "7b7b6675-7668-4a91-9f57-bc3c64554326",
-          "8b22d6e7-bb29-4f1c-92cb-59d4ea21f798",
           "c5fdd260-8afa-49a9-a131-e6cbc2736891",
           "5c7EkP1IgYAH4B46nQ-B3",
           "3NbNrfhQ-o_oykAQj8xvf"
         ],
         "ui": {
-          "x": 85.0082,
-          "y": 546.279,
-          "zIndex": 4,
-          "widthName": 75,
-          "widthComment": 60,
+          "x": 900.002325,
+          "y": 593.5789,
           "color": "#2196F3"
-        },
-        "meta": {
-          "updateAt": 1772400943946,
-          "createAt": 1764129562417
+        }
+      },
+      "a49e87bc-284c-4285-a4af-28a449533fd8": {
+        "id": "a49e87bc-284c-4285-a4af-28a449533fd8",
+        "name": "groups",
+        "comment": "Represents a telegram group or channel",
+        "columnIds": [
+          "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531",
+          "8c91f0b8-46ae-4f69-be5b-f276c54f6287",
+          "91bf1a92-36c4-46ed-9585-6b51bf9b68e3",
+          "8abcd92b-f345-43d4-92e8-2b13ab9708ed",
+          "9f619908-163f-4521-93f3-29105eed6b83",
+          "nyuFFNcWTLsixfh4biIks",
+          "xdNW3_TAG6f8GWAQLIpmz"
+        ],
+        "ui": {
+          "x": 297.00232500000004,
+          "y": -102.42109999999997,
+          "color": "#3F51B5"
         }
       }
     },
     "tableColumnEntities": {
-      "8a127123-2666-48fc-bab9-799feb9539eb": {
-        "id": "8a127123-2666-48fc-bab9-799feb9539eb",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+      "03hiz7iv8dpw5a5k591sl2d7t": {
+        "id": "03hiz7iv8dpw5a5k591sl2d7t",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
         "name": "id",
-        "comment": "",
         "dataType": "integer",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583530768,
-          "createAt": 1764129562417
-        }
+        "options": 11
       },
-      "66544f63-e5b8-45f6-9a50-52f65e3be9b5": {
-        "id": "66544f63-e5b8-45f6-9a50-52f65e3be9b5",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "user_id",
-        "comment": "",
+      "03hiz7iv8dpw5a5k596xx2mb9": {
+        "id": "03hiz7iv8dpw5a5k596xx2mb9",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "name": "group_id",
+        "dataType": "integer",
+        "options": 8
+      },
+      "03hiz7iv8dpw5a5k59a0ow9c9": {
+        "id": "03hiz7iv8dpw5a5k59a0ow9c9",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "name": "bot_user_id",
         "dataType": "bigint",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764129823873,
-          "createAt": 1764129562417
-        }
+        "options": 0
       },
-      "963e11a1-7af8-40cf-898d-f0078b2b3438": {
-        "id": "963e11a1-7af8-40cf-898d-f0078b2b3438",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "first_name",
-        "comment": "",
-        "dataType": "varchar(128)",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 67,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768706653942,
-          "createAt": 1764129562417
-        }
+      "03hiz7iv8dpw5a5k59dmpgyk0": {
+        "id": "03hiz7iv8dpw5a5k59dmpgyk0",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "name": "bot_username",
+        "dataType": "varchar(32)",
+        "options": 8
       },
-      "4f92cb19-06ca-4375-983f-70c2610a38b4": {
-        "id": "4f92cb19-06ca-4375-983f-70c2610a38b4",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "last_name",
-        "comment": "",
-        "dataType": "varchar(128)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 67,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768706656836,
-          "createAt": 1764129562417
-        }
+      "03hiz7iv8j6t1wjsuaawr7ses": {
+        "id": "03hiz7iv8j6t1wjsuaawr7ses",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "name": "created_at",
+        "dataType": "timestamptz",
+        "default": "now()",
+        "options": 8
       },
-      "986972ca-3b7e-4f9a-861b-1da82ef739bf": {
-        "id": "986972ca-3b7e-4f9a-861b-1da82ef739bf",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "username",
-        "comment": "",
-        "dataType": "varchar(5, 32)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 73,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764129618196,
-          "createAt": 1764129562417
-        }
-      },
-      "e44e398f-6559-4471-85a0-36406af1f817": {
-        "id": "e44e398f-6559-4471-85a0-36406af1f817",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "language_code",
-        "comment": "",
-        "dataType": "varchar(8)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 82,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764129622657,
-          "createAt": 1764129562417
-        }
-      },
-      "fc331744-590f-4949-9d29-99cd02555857": {
-        "id": "fc331744-590f-4949-9d29-99cd02555857",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "always_use_own_language",
-        "comment": "",
-        "dataType": "bit",
-        "default": "0",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 141,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764129634154,
-          "createAt": 1764129562417
-        }
+      "03hiz7iv8j6t1wjsuaew1yb3f": {
+        "id": "03hiz7iv8j6t1wjsuaew1yb3f",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "name": "updated_at",
+        "dataType": "timestamptz",
+        "default": "now()",
+        "options": 8
       },
       "22c9b49d-cc76-4c29-9f07-54f0249930b8": {
         "id": "22c9b49d-cc76-4c29-9f07-54f0249930b8",
         "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
         "name": "has_started_dm",
-        "comment": "",
         "dataType": "boolean",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 84,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768707422777,
-          "createAt": 1764129562417
-        }
+        "options": 8
       },
-      "0b833f31-3801-469a-9fc8-6aada6f55f10": {
-        "id": "0b833f31-3801-469a-9fc8-6aada6f55f10",
+      "4f92cb19-06ca-4375-983f-70c2610a38b4": {
+        "id": "4f92cb19-06ca-4375-983f-70c2610a38b4",
         "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "save_sauces",
-        "comment": "",
-        "dataType": "boolean",
-        "default": "true",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 65,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764132846984,
-          "createAt": 1764129562417
-        }
-      },
-      "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531": {
-        "id": "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583556577,
-          "createAt": 1764129562417
-        }
-      },
-      "8c91f0b8-46ae-4f69-be5b-f276c54f6287": {
-        "id": "8c91f0b8-46ae-4f69-be5b-f276c54f6287",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "chat_id",
-        "comment": "",
-        "dataType": "bigint",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131148104,
-          "createAt": 1764129562417
-        }
-      },
-      "91bf1a92-36c4-46ed-9585-6b51bf9b68e3": {
-        "id": "91bf1a92-36c4-46ed-9585-6b51bf9b68e3",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "title",
-        "comment": "",
+        "name": "last_name",
         "dataType": "varchar(128)",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 67,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131150494,
-          "createAt": 1764129562417
-        }
-      },
-      "5847bc5a-b1ab-42f8-8172-d6a9ba3ff724": {
-        "id": "5847bc5a-b1ab-42f8-8172-d6a9ba3ff724",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "description",
-        "comment": "",
-        "dataType": "varchar(255)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 61,
-          "widthComment": 60,
-          "widthDataType": 67,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131152475,
-          "createAt": 1764129562417
-        }
-      },
-      "8abcd92b-f345-43d4-92e8-2b13ab9708ed": {
-        "id": "8abcd92b-f345-43d4-92e8-2b13ab9708ed",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "username",
-        "comment": "",
-        "dataType": "varchar(32)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 61,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131154632,
-          "createAt": 1764129562417
-        }
-      },
-      "9f619908-163f-4521-93f3-29105eed6b83": {
-        "id": "9f619908-163f-4521-93f3-29105eed6b83",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "language_code",
-        "comment": "",
-        "dataType": "varchar(8)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 82,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131158545,
-          "createAt": 1764129562417
-        }
-      },
-      "92e87667-1a18-4887-a3f0-74e7f8085e02": {
-        "id": "92e87667-1a18-4887-a3f0-74e7f8085e02",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "invite_link",
-        "comment": "",
-        "dataType": "text",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768711060959,
-          "createAt": 1764129562417
-        }
-      },
-      "a5399631-2460-4376-95e1-afb69d516995": {
-        "id": "a5399631-2460-4376-95e1-afb69d516995",
-        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-        "name": "chat_type",
-        "comment": "",
-        "dataType": "smallint",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131169598,
-          "createAt": 1764129562417
-        }
-      },
-      "b43cd520-0c10-4236-881e-eeeac5ee1c26": {
-        "id": "b43cd520-0c10-4236-881e-eeeac5ee1c26",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583536000,
-          "createAt": 1764129562417
-        }
-      },
-      "543a679c-c338-494e-918f-b71b2108c5fd": {
-        "id": "543a679c-c338-494e-918f-b71b2108c5fd",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "user_id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 2,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583530768,
-          "createAt": 1764129562417
-        }
-      },
-      "56730dd1-00b2-4a10-8301-37d12f862856": {
-        "id": "56730dd1-00b2-4a10-8301-37d12f862856",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "name",
-        "comment": "",
-        "dataType": "varchar",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710914103,
-          "createAt": 1764129562417
-        }
-      },
-      "8c0b5beb-0c55-4602-8ade-abc50216cd8d": {
-        "id": "8c0b5beb-0c55-4602-8ade-abc50216cd8d",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "value",
-        "comment": "",
-        "dataType": "varchar",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710916533,
-          "createAt": 1764129562417
-        }
-      },
-      "e08d6171-1351-4662-9a88-05180dfa8576": {
-        "id": "e08d6171-1351-4662-9a88-05180dfa8576",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "remaining_searches",
-        "comment": "",
-        "dataType": "int",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 106,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764130942399,
-          "createAt": 1764129562417
-        }
-      },
-      "1a95937d-2826-4831-94f0-8cfe9db4ba2e": {
-        "id": "1a95937d-2826-4831-94f0-8cfe9db4ba2e",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "Updated_at",
-        "comment": "",
-        "dataType": "datetime",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 63,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764130967621,
-          "createAt": 1764129562417
-        }
-      },
-      "7118f5d6-d760-44f8-9cb7-9d2824eb607c": {
-        "id": "7118f5d6-d760-44f8-9cb7-9d2824eb607c",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "is_public",
-        "comment": "",
-        "dataType": "boolean",
-        "default": "0",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768707538170,
-          "createAt": 1764129562417
-        }
-      },
-      "f44a993b-d8a7-40ab-8c10-1e03b675bf2d": {
-        "id": "f44a993b-d8a7-40ab-8c10-1e03b675bf2d",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "sponsoredChatId",
-        "comment": "",
-        "dataType": "int",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 92,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764130983546,
-          "createAt": 1764129562417
-        }
-      },
-      "d5ce8775-0447-411f-9da4-e56f32787d12": {
-        "id": "d5ce8775-0447-411f-9da4-e56f32787d12",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "SponsorButtonText",
-        "comment": "",
-        "dataType": "nvarchar(64)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 102,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764129562417,
-          "createAt": 1764129562417
-        }
-      },
-      "93d1fcad-99a7-4d41-b2c9-0ad42831fe39": {
-        "id": "93d1fcad-99a7-4d41-b2c9-0ad42831fe39",
-        "tableId": "cfda5ab1-db5e-4834-a390-9b54b2d28424",
-        "name": "id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583544916,
-          "createAt": 1764129562417
-        }
-      },
-      "db98e6ec-f578-4f29-a2b6-e6e3cf170967": {
-        "id": "db98e6ec-f578-4f29-a2b6-e6e3cf170967",
-        "tableId": "cfda5ab1-db5e-4834-a390-9b54b2d28424",
-        "name": "chat_id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583556577,
-          "createAt": 1764129562417
-        }
-      },
-      "9e413945-2fb4-40f4-b997-c0f6e2a97ab6": {
-        "id": "9e413945-2fb4-40f4-b997-c0f6e2a97ab6",
-        "tableId": "cfda5ab1-db5e-4834-a390-9b54b2d28424",
-        "name": "bot_id",
-        "comment": "",
-        "dataType": "bigint",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131279668,
-          "createAt": 1764129562417
-        }
-      },
-      "ecbe003d-fe4f-433d-aa7a-df5d45c720c1": {
-        "id": "ecbe003d-fe4f-433d-aa7a-df5d45c720c1",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 11,
-        "ui": {
-          "keys": 1,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768583539554,
-          "createAt": 1764129562417
-        }
-      },
-      "d9553f5b-2d31-45e3-97da-7c75a12ec909": {
-        "id": "d9553f5b-2d31-45e3-97da-7c75a12ec909",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "file_unique_id",
-        "comment": "",
-        "dataType": "text",
-        "default": "",
-        "options": 12,
-        "ui": {
-          "keys": 0,
-          "widthName": 74,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710976361,
-          "createAt": 1764129562417
-        }
-      },
-      "64f14469-588e-4405-9110-78f37813a15d": {
-        "id": "64f14469-588e-4405-9110-78f37813a15d",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "file_id",
-        "comment": "",
-        "dataType": "text",
-        "default": "",
-        "options": 12,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710980733,
-          "createAt": 1764129562417
-        }
-      },
-      "ead3a554-f641-4df8-b262-4a35a4828e0d": {
-        "id": "ead3a554-f641-4df8-b262-4a35a4828e0d",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "media_type",
-        "comment": "",
-        "dataType": "smallint",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 63,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764130790038,
-          "createAt": 1764129562417
-        }
-      },
-      "43ed3d94-fb06-49c5-9aee-0a212dfceef1": {
-        "id": "43ed3d94-fb06-49c5-9aee-0a212dfceef1",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "thumbnail_file_id",
-        "comment": "",
-        "dataType": "text",
-        "default": "",
-        "options": 4,
-        "ui": {
-          "keys": 0,
-          "widthName": 92,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768711034749,
-          "createAt": 1764129562417
-        }
-      },
-      "a72b6039-d3dd-4e81-bad3-7aee33d3f584": {
-        "id": "a72b6039-d3dd-4e81-bad3-7aee33d3f584",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "ApiTokenId",
-        "comment": "",
-        "dataType": "int",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 61,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764129562417,
-          "createAt": 1764129562417
-        }
-      },
-      "c1bb5214-b454-4ded-bfba-b9ea00b38a92": {
-        "id": "c1bb5214-b454-4ded-bfba-b9ea00b38a92",
-        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
-        "name": "media_id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 10,
-        "ui": {
-          "keys": 3,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710766698,
-          "createAt": 1764129562417
-        }
-      },
-      "7b7b6675-7668-4a91-9f57-bc3c64554326": {
-        "id": "7b7b6675-7668-4a91-9f57-bc3c64554326",
-        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
-        "name": "user_id",
-        "comment": "",
-        "dataType": "integer",
-        "default": "",
-        "options": 10,
-        "ui": {
-          "keys": 3,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710767918,
-          "createAt": 1764129562417
-        }
-      },
-      "8b22d6e7-bb29-4f1c-92cb-59d4ea21f798": {
-        "id": "8b22d6e7-bb29-4f1c-92cb-59d4ea21f798",
-        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
-        "name": "created_at",
-        "comment": "",
-        "dataType": "timestamp",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710702065,
-          "createAt": 1764129562417
-        }
-      },
-      "c5fdd260-8afa-49a9-a131-e6cbc2736891": {
-        "id": "c5fdd260-8afa-49a9-a131-e6cbc2736891",
-        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
-        "name": "similarity",
-        "comment": "",
-        "dataType": "float",
-        "default": "55",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764132824583,
-          "createAt": 1764129562417
-        }
-      },
-      "y2JSGJGoCUPIJWAuNfHIQ": {
-        "id": "y2JSGJGoCUPIJWAuNfHIQ",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "sauces",
-        "comment": "",
-        "dataType": "jsonb",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764132227666,
-          "createAt": 1764131021240
-        }
-      },
-      "C6_HKGyTxUxXdn8qYF1br": {
-        "id": "C6_HKGyTxUxXdn8qYF1br",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "can_approve_campaigns",
-        "comment": "",
-        "dataType": "",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 131,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764131766146,
-          "createAt": 1764131724393
-        }
-      },
-      "wP3POTIDIHjm_D24nT-p3": {
-        "id": "wP3POTIDIHjm_D24nT-p3",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "created_at",
-        "comment": "",
-        "dataType": "timestamp",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1764132741984,
-          "createAt": 1764132688748
-        }
-      },
-      "qYMXlErm8RPkGfeCcWvMz": {
-        "id": "qYMXlErm8RPkGfeCcWvMz",
-        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
-        "name": "use_fixed_language",
-        "comment": "",
-        "dataType": "boolean",
-        "default": "false",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 105,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768707123629,
-          "createAt": 1768706961531
-        }
-      },
-      "CS4e8M3NLaz5SpnlO2EWd": {
-        "id": "CS4e8M3NLaz5SpnlO2EWd",
-        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
-        "name": "",
-        "comment": "",
-        "dataType": "",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 60,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1768710411103,
-          "createAt": 1768710400448
-        }
-      },
-      "UPcptvsYKKenI_tvN-l0K": {
-        "id": "UPcptvsYKKenI_tvN-l0K",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "mime_type",
-        "comment": "",
-        "dataType": "varchar(64)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 61,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1769577167343,
-          "createAt": 1769577153544
-        }
-      },
-      "dhGg7noFSDxqf0tTogZvw": {
-        "id": "dhGg7noFSDxqf0tTogZvw",
-        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-        "name": "thumbnail_mime_type",
-        "comment": "",
-        "dataType": "varchar(64)",
-        "default": "",
-        "options": 0,
-        "ui": {
-          "keys": 0,
-          "widthName": 119,
-          "widthComment": 60,
-          "widthDataType": 61,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1769577191214,
-          "createAt": 1769577175576
-        }
+        "options": 0
       },
       "5f_jDnrGVkNjnOxLFLFYY": {
         "id": "5f_jDnrGVkNjnOxLFLFYY",
         "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
         "name": "created_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400866023,
-          "createAt": 1772400852471
-        }
+        "default": "now()",
+        "options": 8
+      },
+      "66544f63-e5b8-45f6-9a50-52f65e3be9b5": {
+        "id": "66544f63-e5b8-45f6-9a50-52f65e3be9b5",
+        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+        "name": "user_id",
+        "dataType": "bigint",
+        "options": 12
+      },
+      "8a127123-2666-48fc-bab9-799feb9539eb": {
+        "id": "8a127123-2666-48fc-bab9-799feb9539eb",
+        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+        "name": "id",
+        "dataType": "integer",
+        "options": 11
+      },
+      "963e11a1-7af8-40cf-898d-f0078b2b3438": {
+        "id": "963e11a1-7af8-40cf-898d-f0078b2b3438",
+        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+        "name": "first_name",
+        "dataType": "varchar(128)",
+        "options": 8
+      },
+      "986972ca-3b7e-4f9a-861b-1da82ef739bf": {
+        "id": "986972ca-3b7e-4f9a-861b-1da82ef739bf",
+        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+        "name": "username",
+        "dataType": "varchar(32)",
+        "options": 0
       },
       "d34CEH0XbRUIIrf0xCMmV": {
         "id": "d34CEH0XbRUIIrf0xCMmV",
         "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
         "name": "updated_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 62,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400973588,
-          "createAt": 1772400866427
-        }
+        "default": "now()",
+        "options": 8
+      },
+      "e44e398f-6559-4471-85a0-36406af1f817": {
+        "id": "e44e398f-6559-4471-85a0-36406af1f817",
+        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+        "name": "language_code",
+        "dataType": "varchar(8)",
+        "options": 0
+      },
+      "qYMXlErm8RPkGfeCcWvMz": {
+        "id": "qYMXlErm8RPkGfeCcWvMz",
+        "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
+        "name": "use_fixed_language",
+        "dataType": "boolean",
+        "options": 8
+      },
+      "543a679c-c338-494e-918f-b71b2108c5fd": {
+        "id": "543a679c-c338-494e-918f-b71b2108c5fd",
+        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
+        "name": "owner_id",
+        "dataType": "integer",
+        "options": 8
+      },
+      "56730dd1-00b2-4a10-8301-37d12f862856": {
+        "id": "56730dd1-00b2-4a10-8301-37d12f862856",
+        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
+        "name": "name",
+        "dataType": "varchar(32)",
+        "options": 8
+      },
+      "7118f5d6-d760-44f8-9cb7-9d2824eb607c": {
+        "id": "7118f5d6-d760-44f8-9cb7-9d2824eb607c",
+        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
+        "name": "is_public",
+        "dataType": "boolean",
+        "options": 8
+      },
+      "8c0b5beb-0c55-4602-8ade-abc50216cd8d": {
+        "id": "8c0b5beb-0c55-4602-8ade-abc50216cd8d",
+        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
+        "name": "value",
+        "dataType": "varchar(40)",
+        "options": 8
+      },
+      "b43cd520-0c10-4236-881e-eeeac5ee1c26": {
+        "id": "b43cd520-0c10-4236-881e-eeeac5ee1c26",
+        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
+        "name": "id",
+        "dataType": "integer",
+        "options": 11
       },
       "2e792IC4bWpVGIz5x1qnk": {
         "id": "2e792IC4bWpVGIz5x1qnk",
         "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
         "name": "updated_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 62,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400977542,
-          "createAt": 1772400882127
-        }
+        "default": "now()",
+        "options": 8
       },
-      "5c7EkP1IgYAH4B46nQ-B3": {
-        "id": "5c7EkP1IgYAH4B46nQ-B3",
-        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+      "43ed3d94-fb06-49c5-9aee-0a212dfceef1": {
+        "id": "43ed3d94-fb06-49c5-9aee-0a212dfceef1",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "thumbnail_file_id",
+        "dataType": "text",
+        "options": 0
+      },
+      "64f14469-588e-4405-9110-78f37813a15d": {
+        "id": "64f14469-588e-4405-9110-78f37813a15d",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "file_id",
+        "dataType": "text",
+        "options": 12
+      },
+      "UPcptvsYKKenI_tvN-l0K": {
+        "id": "UPcptvsYKKenI_tvN-l0K",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "mime_type",
+        "dataType": "text",
+        "options": 0
+      },
+      "d9553f5b-2d31-45e3-97da-7c75a12ec909": {
+        "id": "d9553f5b-2d31-45e3-97da-7c75a12ec909",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "file_unique_id",
+        "dataType": "text",
+        "options": 12
+      },
+      "dhGg7noFSDxqf0tTogZvw": {
+        "id": "dhGg7noFSDxqf0tTogZvw",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "thumbnail_mime_type",
+        "dataType": "text",
+        "options": 0
+      },
+      "ead3a554-f641-4df8-b262-4a35a4828e0d": {
+        "id": "ead3a554-f641-4df8-b262-4a35a4828e0d",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "media_type",
+        "dataType": "integer",
+        "options": 8
+      },
+      "ecbe003d-fe4f-433d-aa7a-df5d45c720c1": {
+        "id": "ecbe003d-fe4f-433d-aa7a-df5d45c720c1",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "id",
+        "dataType": "integer",
+        "options": 11
+      },
+      "wP3POTIDIHjm_D24nT-p3": {
+        "id": "wP3POTIDIHjm_D24nT-p3",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
         "name": "created_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400923031,
-          "createAt": 1772400913136
-        }
+        "default": "now()",
+        "options": 8
+      },
+      "y2JSGJGoCUPIJWAuNfHIQ": {
+        "id": "y2JSGJGoCUPIJWAuNfHIQ",
+        "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+        "name": "sauces",
+        "dataType": "jsonb",
+        "options": 8
+      },
+      "03hiz5707m0zuilzbfi84ge3x": {
+        "id": "03hiz5707m0zuilzbfi84ge3x",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "name": "id",
+        "dataType": "integer",
+        "options": 11
       },
       "3NbNrfhQ-o_oykAQj8xvf": {
         "id": "3NbNrfhQ-o_oykAQj8xvf",
         "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
         "name": "updated_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 62,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400975599,
-          "createAt": 1772400925654
-        }
+        "default": "now()",
+        "options": 8
+      },
+      "5c7EkP1IgYAH4B46nQ-B3": {
+        "id": "5c7EkP1IgYAH4B46nQ-B3",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "name": "created_at",
+        "dataType": "timestamptz",
+        "default": "now()",
+        "options": 8
+      },
+      "7b7b6675-7668-4a91-9f57-bc3c64554326": {
+        "id": "7b7b6675-7668-4a91-9f57-bc3c64554326",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "name": "user_id",
+        "dataType": "integer",
+        "options": 8
+      },
+      "c1bb5214-b454-4ded-bfba-b9ea00b38a92": {
+        "id": "c1bb5214-b454-4ded-bfba-b9ea00b38a92",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "name": "media_id",
+        "dataType": "integer",
+        "options": 8
+      },
+      "c5fdd260-8afa-49a9-a131-e6cbc2736891": {
+        "id": "c5fdd260-8afa-49a9-a131-e6cbc2736891",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "name": "similarity",
+        "dataType": "real",
+        "options": 8
+      },
+      "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531": {
+        "id": "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531",
+        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
+        "name": "id",
+        "dataType": "integer",
+        "options": 11
+      },
+      "8abcd92b-f345-43d4-92e8-2b13ab9708ed": {
+        "id": "8abcd92b-f345-43d4-92e8-2b13ab9708ed",
+        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
+        "name": "username",
+        "dataType": "varchar(32)",
+        "options": 0
+      },
+      "8c91f0b8-46ae-4f69-be5b-f276c54f6287": {
+        "id": "8c91f0b8-46ae-4f69-be5b-f276c54f6287",
+        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
+        "name": "chat_id",
+        "dataType": "bigint",
+        "options": 12
+      },
+      "91bf1a92-36c4-46ed-9585-6b51bf9b68e3": {
+        "id": "91bf1a92-36c4-46ed-9585-6b51bf9b68e3",
+        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
+        "name": "title",
+        "dataType": "varchar(256)",
+        "options": 8
+      },
+      "9f619908-163f-4521-93f3-29105eed6b83": {
+        "id": "9f619908-163f-4521-93f3-29105eed6b83",
+        "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
+        "name": "language_code",
+        "dataType": "varchar(8)",
+        "options": 0
       },
       "nyuFFNcWTLsixfh4biIks": {
         "id": "nyuFFNcWTLsixfh4biIks",
         "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
         "name": "created_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 60,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400959466,
-          "createAt": 1772400952748
-        }
+        "default": "now()",
+        "options": 8
       },
       "xdNW3_TAG6f8GWAQLIpmz": {
         "id": "xdNW3_TAG6f8GWAQLIpmz",
         "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
         "name": "updated_at",
-        "comment": "",
         "dataType": "timestamptz",
-        "default": "",
-        "options": 8,
-        "ui": {
-          "keys": 0,
-          "widthName": 62,
-          "widthComment": 60,
-          "widthDataType": 68,
-          "widthDefault": 60
-        },
-        "meta": {
-          "updateAt": 1772400966052,
-          "createAt": 1772400959750
-        }
+        "default": "now()",
+        "options": 8
       }
     },
     "relationshipEntities": {
+      "03hiz7iv8j3xg7wjca2ewnmmg": {
+        "id": "03hiz7iv8j3xg7wjca2ewnmmg",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
+          "columnIds": [
+            "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531"
+          ]
+        },
+        "end": {
+          "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+          "columnIds": [
+            "03hiz7iv8dpw5a5k596xx2mb9"
+          ]
+        }
+      },
       "1a9990b5-fa37-44de-bb8e-477361173932": {
         "id": "1a9990b5-fa37-44de-bb8e-477361173932",
-        "identification": false,
-        "relationshipType": 2,
-        "startRelationshipType": 2,
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
         "start": {
           "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
           "columnIds": [
             "8a127123-2666-48fc-bab9-799feb9539eb"
-          ],
-          "x": 447.7498,
-          "y": 212.8788,
-          "direction": 2
+          ]
         },
         "end": {
           "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
           "columnIds": [
             "543a679c-c338-494e-918f-b71b2108c5fd"
-          ],
-          "x": 595.4049,
-          "y": 151.57670000000002,
-          "direction": 1
-        },
-        "meta": {
-          "updateAt": 1764129562417,
-          "createAt": 1764129562417
-        }
-      },
-      "deae8d91-c2dc-46ea-bf3d-8c1913e352f4": {
-        "id": "deae8d91-c2dc-46ea-bf3d-8c1913e352f4",
-        "identification": false,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "start": {
-          "tableId": "a49e87bc-284c-4285-a4af-28a449533fd8",
-          "columnIds": [
-            "3a056f4e-5ff9-41a4-8073-ae9dfe0b1531"
-          ],
-          "x": 1144.0928,
-          "y": 539.1213,
-          "direction": 8
-        },
-        "end": {
-          "tableId": "cfda5ab1-db5e-4834-a390-9b54b2d28424",
-          "columnIds": [
-            "db98e6ec-f578-4f29-a2b6-e6e3cf170967"
-          ],
-          "x": 999.7349,
-          "y": 700.2349,
-          "direction": 2
-        },
-        "meta": {
-          "updateAt": 1764129562417,
-          "createAt": 1764129562417
-        }
-      },
-      "f969b501-eff6-4ee3-ad77-6a40c858af4a": {
-        "id": "f969b501-eff6-4ee3-ad77-6a40c858af4a",
-        "identification": true,
-        "relationshipType": 4,
-        "startRelationshipType": 2,
-        "start": {
-          "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
-          "columnIds": [
-            "ecbe003d-fe4f-433d-aa7a-df5d45c720c1"
-          ],
-          "x": 517.4421,
-          "y": 427.7672,
-          "direction": 1
-        },
-        "end": {
-          "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
-          "columnIds": [
-            "c1bb5214-b454-4ded-bfba-b9ea00b38a92"
-          ],
-          "x": 445.0082,
-          "y": 646.279,
-          "direction": 2
-        },
-        "meta": {
-          "updateAt": 1764129562417,
-          "createAt": 1764129562417
+          ]
         }
       },
       "4ef1dd37-0f5d-4bd9-8f0d-6c8aacbdc096": {
         "id": "4ef1dd37-0f5d-4bd9-8f0d-6c8aacbdc096",
-        "identification": true,
         "relationshipType": 4,
-        "startRelationshipType": 2,
+        "onDelete": 4,
+        "onUpdate": 1,
         "start": {
           "tableId": "0ffb64ae-f36a-4747-bcc7-83dccb9cf751",
           "columnIds": [
             "8a127123-2666-48fc-bab9-799feb9539eb"
-          ],
-          "x": 243.7498,
-          "y": 372.8788,
-          "direction": 8
+          ]
         },
         "end": {
           "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
           "columnIds": [
             "7b7b6675-7668-4a91-9f57-bc3c64554326"
-          ],
-          "x": 265.0082,
-          "y": 546.279,
-          "direction": 4
+          ]
+        }
+      },
+      "f969b501-eff6-4ee3-ad77-6a40c858af4a": {
+        "id": "f969b501-eff6-4ee3-ad77-6a40c858af4a",
+        "relationshipType": 4,
+        "onDelete": 4,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "82348341-b666-42bb-b351-6f34e5017e6a",
+          "columnIds": [
+            "ecbe003d-fe4f-433d-aa7a-df5d45c720c1"
+          ]
         },
-        "meta": {
-          "updateAt": 1764129562417,
-          "createAt": 1764129562417
+        "end": {
+          "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+          "columnIds": [
+            "c1bb5214-b454-4ded-bfba-b9ea00b38a92"
+          ]
         }
       }
     },
-    "indexEntities": {},
-    "indexColumnEntities": {},
-    "memoEntities": {}
+    "indexEntities": {
+      "03hiz5707rlx8gkt4nok1kped": {
+        "id": "03hiz5707rlx8gkt4nok1kped",
+        "name": "ix_api_keys_owner_id",
+        "tableId": "21e4a0db-9b72-431a-8144-9a5f66b32a1a",
+        "indexColumnIds": [
+          "03hiz5707rlx8gkt4ntiia1xe"
+        ],
+        "unique": false
+      },
+      "03hiz5707rlx8gkt4nwvir9et": {
+        "id": "03hiz5707rlx8gkt4nwvir9et",
+        "name": "ix_search_records_media_id",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "indexColumnIds": [
+          "03hiz5707rlx8gkt4o1a2lgmw"
+        ],
+        "unique": false
+      },
+      "03hiz5707x39q14as52saeaim": {
+        "id": "03hiz5707x39q14as52saeaim",
+        "name": "ix_search_records_user_id",
+        "tableId": "9e4a8852-d02e-454f-bd6f-7611a67874a1",
+        "indexColumnIds": [
+          "03hiz5707x39q14as55tnuncf"
+        ],
+        "unique": false
+      },
+      "03hiz7iv8j6t1wjsuakkvy0nh": {
+        "id": "03hiz7iv8j6t1wjsuakkvy0nh",
+        "name": "ix_anticheat_bots_group_id_bot_username",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "indexColumnIds": [
+          "03hiz7iv8j6t1wjsuanqpbq2h",
+          "03hiz7iv8j6t1wjsuarxywc2s"
+        ],
+        "unique": true
+      },
+      "03hiz7iv8j6t1wjsuauzb55bb": {
+        "id": "03hiz7iv8j6t1wjsuauzb55bb",
+        "name": "ix_anticheat_bots_group_id_bot_user_id",
+        "tableId": "03hiz7iv887bn4ayr9hyzp3gd",
+        "indexColumnIds": [
+          "03hiz7iv8okmsziag6zpmzk7v",
+          "03hiz7iv8okmsziag73390zme"
+        ],
+        "unique": false
+      }
+    },
+    "indexColumnEntities": {
+      "03hiz5707rlx8gkt4ntiia1xe": {
+        "id": "03hiz5707rlx8gkt4ntiia1xe",
+        "indexId": "03hiz5707rlx8gkt4nok1kped",
+        "columnId": "543a679c-c338-494e-918f-b71b2108c5fd",
+        "orderType": 1
+      },
+      "03hiz5707rlx8gkt4o1a2lgmw": {
+        "id": "03hiz5707rlx8gkt4o1a2lgmw",
+        "indexId": "03hiz5707rlx8gkt4nwvir9et",
+        "columnId": "c1bb5214-b454-4ded-bfba-b9ea00b38a92",
+        "orderType": 1
+      },
+      "03hiz5707x39q14as55tnuncf": {
+        "id": "03hiz5707x39q14as55tnuncf",
+        "indexId": "03hiz5707x39q14as52saeaim",
+        "columnId": "7b7b6675-7668-4a91-9f57-bc3c64554326",
+        "orderType": 1
+      },
+      "03hiz7iv8j6t1wjsuanqpbq2h": {
+        "id": "03hiz7iv8j6t1wjsuanqpbq2h",
+        "indexId": "03hiz7iv8j6t1wjsuakkvy0nh",
+        "columnId": "03hiz7iv8dpw5a5k596xx2mb9",
+        "orderType": 1
+      },
+      "03hiz7iv8j6t1wjsuarxywc2s": {
+        "id": "03hiz7iv8j6t1wjsuarxywc2s",
+        "indexId": "03hiz7iv8j6t1wjsuakkvy0nh",
+        "columnId": "03hiz7iv8dpw5a5k59dmpgyk0",
+        "orderType": 1
+      },
+      "03hiz7iv8okmsziag6zpmzk7v": {
+        "id": "03hiz7iv8okmsziag6zpmzk7v",
+        "indexId": "03hiz7iv8j6t1wjsuauzb55bb",
+        "columnId": "03hiz7iv8dpw5a5k596xx2mb9",
+        "orderType": 1
+      },
+      "03hiz7iv8okmsziag73390zme": {
+        "id": "03hiz7iv8okmsziag73390zme",
+        "indexId": "03hiz7iv8j6t1wjsuauzb55bb",
+        "columnId": "03hiz7iv8dpw5a5k59a0ow9c9",
+        "orderType": 1
+      }
+    }
   }
 }
