@@ -29,4 +29,9 @@ public class ChatEntity(long chatId, string title) : LocalizableEntity
     /// </summary>
     [StringLength(32)]
     public string? Username { get; set; }
+
+    /// <summary>
+    /// Bots registered for anti-cheat protection in this group.
+    /// </summary>
+    public ICollection<AnticheatBot> AnticheatBots { get; set; } = [];
 }

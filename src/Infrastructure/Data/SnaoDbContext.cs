@@ -15,6 +15,7 @@ partial class SnaoDbContext(DbContextOptions options) : DbContext(options)
     public DbSet<SearchRecord> SearchRecords { get; set; }
     public DbSet<MediaFile> MediaFiles { get; set; }
     public DbSet<ChatEntity> Groups { get; set; }
+    public DbSet<AnticheatBot> AnticheatBots { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -23,10 +24,20 @@ partial class SnaoDbContext(DbContextOptions options) : DbContext(options)
         modelBuilder.Entity<MediaFile>().HasIndex(u => u.FileUniqueId).IsUnique();
         modelBuilder.Entity<MediaFile>().HasIndex(u => u.FileId).IsUnique();
         modelBuilder.Entity<MediaFile>().ComplexCollection(e => e.Sauces, b => b.ToJson());
+        modelBuilder.Entity<AnticheatBot>(b =>
+        {
+            b.HasIndex(e => new { e.GroupId, e.BotUsername }).IsUnique();
+            b.HasIndex(e => new { e.GroupId, e.BotUserId });
+            b.HasOne(e => e.Group)
+                .WithMany(g => g.AnticheatBots)
+                .HasForeignKey(e => e.GroupId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
 
         modelBuilder.ApplyConfiguration(new TimestampableConfiguration<UserEntity>());
         modelBuilder.ApplyConfiguration(new TimestampableConfiguration<ChatEntity>());
         modelBuilder.ApplyConfiguration(new TimestampableConfiguration<MediaFile>());
         modelBuilder.ApplyConfiguration(new TimestampableConfiguration<SearchRecord>());
+        modelBuilder.ApplyConfiguration(new TimestampableConfiguration<AnticheatBot>());
     }
 }

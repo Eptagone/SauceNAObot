@@ -18,10 +18,58 @@ namespace SauceNAO.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.2")
+                .HasAnnotation("ProductVersion", "10.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("SauceNAO.Core.Entities.AnticheatBot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<long?>("BotUserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("bot_user_id");
+
+                    b.Property<string>("BotUsername")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("bot_username");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<int>("GroupId")
+                        .HasColumnType("integer")
+                        .HasColumnName("group_id");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at")
+                        .HasDefaultValueSql("now()");
+
+                    b.HasKey("Id")
+                        .HasName("pk_anticheat_bots");
+
+                    b.HasIndex("GroupId", "BotUserId")
+                        .HasDatabaseName("ix_anticheat_bots_group_id_bot_user_id");
+
+                    b.HasIndex("GroupId", "BotUsername")
+                        .IsUnique()
+                        .HasDatabaseName("ix_anticheat_bots_group_id_bot_username");
+
+                    b.ToTable("anticheat_bots", (string)null);
+                });
 
             modelBuilder.Entity("SauceNAO.Core.Entities.ChatEntity", b =>
                 {
@@ -310,6 +358,18 @@ namespace SauceNAO.Infrastructure.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("SauceNAO.Core.Entities.AnticheatBot", b =>
+                {
+                    b.HasOne("SauceNAO.Core.Entities.ChatEntity", "Group")
+                        .WithMany("AnticheatBots")
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_anticheat_bots_groups_group_id");
+
+                    b.Navigation("Group");
+                });
+
             modelBuilder.Entity("SauceNAO.Core.Entities.UserAggregate.ApiKey", b =>
                 {
                     b.HasOne("SauceNAO.Core.Entities.UserAggregate.UserEntity", "Owner")
@@ -341,6 +401,11 @@ namespace SauceNAO.Infrastructure.Migrations
                     b.Navigation("Media");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SauceNAO.Core.Entities.ChatEntity", b =>
+                {
+                    b.Navigation("AnticheatBots");
                 });
 
             modelBuilder.Entity("SauceNAO.Core.Entities.UserAggregate.UserEntity", b =>
