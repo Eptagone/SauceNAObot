@@ -1,0 +1,12 @@
+Help=<b>反作弊</b>\n\n防止群组成员搜索已注册游戏机器人发送的图片。\n\n<b>用法：</b>\n• 回复机器人消息并发送 <code>/anticheats add</code> 或 <code>/anticheats remove</code>\n• <code>/anticheats add @BotUsername</code> — 屏蔽机器人\n• <code>/anticheats remove @BotUsername</code> — 取消屏蔽机器人\n• <code>/anticheats list</code> — 查看已屏蔽的机器人\n• <code>/anticheats clear</code> — 清空屏蔽列表
+ReplyNotABot=所回复的消息不是由机器人发送的。
+InvalidBotUsername=请提供有效的机器人用户名（例如 <code>@ExampleBot</code>）。
+BotAdded=已将 {0} 添加到反作弊列表。
+BotsAdded=已将以下机器人添加到反作弊列表：{0}
+BotAlreadyRegistered={0} 已在反作弊列表中。
+BotRemoved=已将 {0} 从反作弊列表中移除。
+BotsRemoved=已将以下机器人从反作弊列表中移除：{0}
+BotNotFound=该机器人不在反作弊列表中。
+List=<b>本群已屏蔽的机器人：</b>\n{0}
+ListEmpty=反作弊列表中暂无已注册的机器人。
+ListCleared=反作弊列表已清空。

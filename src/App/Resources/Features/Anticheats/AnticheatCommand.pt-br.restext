@@ -1,0 +1,12 @@
+Help=<b>Anticheats</b>\n\nImpede que membros do grupo pesquisem imagens enviadas por bots de jogos registrados.\n\n<b>Uso:</b>\n• Responda à mensagem de um bot com <code>/anticheats add</code> ou <code>/anticheats remove</code>\n• <code>/anticheats add @NomeBot</code> — Bloquear um bot\n• <code>/anticheats remove @NomeBot</code> — Desbloquear um bot\n• <code>/anticheats list</code> — Mostrar bots bloqueados\n• <code>/anticheats clear</code> — Remover todos os bots bloqueados
+ReplyNotABot=A mensagem respondida não foi enviada por um bot.
+InvalidBotUsername=Por favor, forneça um nome de usuário de bot válido (ex.: <code>@ExemploBot</code>).
+BotAdded={0} foi adicionado à lista anti-trapaça.
+BotsAdded=Os seguintes bots foram adicionados à lista anti-trapaça: {0}
+BotAlreadyRegistered={0} já está na lista anti-trapaça.
+BotRemoved={0} foi removido da lista anti-trapaça.
+BotsRemoved=Os seguintes bots foram removidos da lista anti-trapaça: {0}
+BotNotFound=Esse bot não está na lista anti-trapaça.
+List=<b>Bots bloqueados neste grupo:</b>\n{0}
+ListEmpty=Nenhum bot está registrado na lista anti-trapaça no momento.
+ListCleared=A lista anti-trapaça foi limpa.

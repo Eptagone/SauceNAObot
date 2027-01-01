@@ -107,6 +107,7 @@ static class ServiceCollectionExtensions
         services.AddScoped<IMediaExtractor, MediaExtractor>();
         services.AddHttpClient(nameof(MediaUrlGenerator));
         services.AddScoped<IMediaUrlGenerator, MediaUrlGenerator>();
+        services.AddScoped<IAnticheatService, AnticheatService>();
         services.AddScoped<ISauceHandler, SauceHandler>();
 
         // Register all required handlers from current assembly

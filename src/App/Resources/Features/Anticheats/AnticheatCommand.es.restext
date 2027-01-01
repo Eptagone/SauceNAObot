@@ -1,0 +1,12 @@
+Help=<b>Antitrampas</b>\n\nEvita que los miembros del grupo busquen imágenes enviadas por bots de juegos registrados.\n\n<b>Uso:</b>\n• Responde al mensaje de un bot con <code>/anticheats add</code> o <code>/anticheats remove</code>\n• <code>/anticheats add @NombreBot</code> — Bloquear un bot\n• <code>/anticheats remove @NombreBot</code> — Desbloquear un bot\n• <code>/anticheats list</code> — Ver bots bloqueados\n• <code>/anticheats clear</code> — Vaciar la lista de bots bloqueados
+ReplyNotABot=El mensaje respondido no fue enviado por un bot.
+InvalidBotUsername=Por favor proporciona un nombre de usuario de bot válido (ej. <code>@EjemploBot</code>).
+BotAdded={0} ha sido añadido a la lista antitrampas.
+BotsAdded=Los siguientes bots han sido añadidos a la lista antitrampas: {0}
+BotAlreadyRegistered={0} ya está en la lista antitrampas.
+BotRemoved={0} ha sido eliminado de la lista antitrampas.
+BotsRemoved=Los siguientes bots han sido eliminados de la lista antitrampas: {0}
+BotNotFound=Ese bot no está en la lista antitrampas.
+List=<b>Bots bloqueados en este grupo:</b>\n{0}
+ListEmpty=No hay bots registrados actualmente en la lista antitrampas.
+ListCleared=La lista antitrampas ha sido vaciada.

@@ -26,6 +26,7 @@ sealed class SauceHandler(
     ISearchHistoryRepository searchHistory,
     IMediaFileRepository mediaRepository,
     IApiKeyRepository apiKeyRepository,
+    IAnticheatService anticheat,
     IBetterStringLocalizer<SauceHandler> localizer
 ) : ISauceHandler
 {
@@ -75,6 +76,17 @@ sealed class SauceHandler(
         CancellationToken cancellationToken = default
     )
     {
+        if (
+            await anticheat.TryBlockAsync(
+                target.Message,
+                target.MediaMessage ?? target.Message,
+                cancellationToken
+            )
+        )
+        {
+            return;
+        }
+
         await client.SendChatActionAsync(
             target.Message.Chat.Id,
             ChatActions.Typing,

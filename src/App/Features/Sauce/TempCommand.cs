@@ -24,6 +24,7 @@ sealed class TempCommand(
     ITelegramBotClient client,
     IMediaExtractor mediaExtractor,
     IMediaUrlGenerator mediaUrlGenerator,
+    IAnticheatService anticheat,
     IBetterStringLocalizer<TempCommand> localizer
 ) : ICommandHandler
 {
@@ -49,6 +50,17 @@ sealed class TempCommand(
             {
                 MediaMessage = message.ReplyToMessage ?? message,
             };
+
+        if (
+            await anticheat.TryBlockAsync(
+                message,
+                target.MediaMessage ?? target.Message,
+                cancellationToken
+            )
+        )
+        {
+            return;
+        }
 
         var sentMessage = await client.SendMessageAsync(
             localizer["GeneratingTmpUrl"],

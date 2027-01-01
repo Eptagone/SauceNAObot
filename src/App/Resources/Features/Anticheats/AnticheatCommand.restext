@@ -1,0 +1,12 @@
+Help=<b>Anticheats</b>\n\nPrevent group members from searching images sent by registered game bots.\n\n<b>Usage:</b>\n• Reply to a bot message with <code>/anticheats add</code> or <code>/anticheats remove</code>\n• <code>/anticheats add @BotUsername</code> — Block a bot\n• <code>/anticheats remove @BotUsername</code> — Unblock a bot\n• <code>/anticheats list</code> — Show blocked bots\n• <code>/anticheats clear</code> — Remove all blocked bots
+ReplyNotABot=The replied message was not sent by a bot.
+InvalidBotUsername=Please provide a valid bot username (e.g. <code>@ExampleBot</code>).
+BotAdded={0} has been added to the anti-cheat list.
+BotsAdded=The following bots have been added to the anti-cheat list: {0}
+BotAlreadyRegistered={0} is already in the anti-cheat list.
+BotRemoved={0} has been removed from the anti-cheat list.
+BotsRemoved=The following bots have been removed from the anti-cheat list: {0}
+BotNotFound=That bot is not in the anti-cheat list.
+List=<b>Blocked bots in this group:</b>\n{0}
+ListEmpty=No bots are currently registered in the anti-cheat list.
+ListCleared=The anti-cheat list has been cleared.

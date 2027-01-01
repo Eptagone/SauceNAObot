@@ -1,0 +1,12 @@
+Help=<b>Anticheats</b>\n\nCegah anggota grup mencari gambar yang dikirim oleh bot permainan yang terdaftar.\n\n<b>Penggunaan:</b>\n• Balas pesan bot dengan <code>/anticheats add</code> atau <code>/anticheats remove</code>\n• <code>/anticheats add @NamaBot</code> — Blokir bot\n• <code>/anticheats remove @NamaBot</code> — Hapus blokir bot\n• <code>/anticheats list</code> — Tampilkan bot yang diblokir\n• <code>/anticheats clear</code> — Hapus semua bot yang diblokir
+ReplyNotABot=Pesan yang dibalas tidak dikirim oleh bot.
+InvalidBotUsername=Silakan masukkan username bot yang valid (contoh: <code>@ContohBot</code>).
+BotAdded={0} telah ditambahkan ke daftar anti-cheat.
+BotsAdded=Bot berikut telah ditambahkan ke daftar anti-cheat: {0}
+BotAlreadyRegistered={0} sudah ada di dalam daftar anti-cheat.
+BotRemoved={0} telah dihapus dari daftar anti-cheat.
+BotsRemoved=Bot berikut telah dihapus dari daftar anti-cheat: {0}
+BotNotFound=Bot tersebut tidak ada di dalam daftar anti-cheat.
+List=<b>Bot yang diblokir di grup ini:</b>\n{0}
+ListEmpty=Belum ada bot yang terdaftar di daftar anti-cheat.
+ListCleared=Daftar anti-cheat telah dikosongkan.
