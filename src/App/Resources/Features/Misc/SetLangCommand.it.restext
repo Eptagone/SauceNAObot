@@ -1,0 +1,2 @@
+SetLangHelp=Usa questo comando per impostare la tua lingua preferita quando usi il bot.\nSe sei in un gruppo, la lingua specificata verrà usata come predefinita per tutti i membri che non ne hanno impostata una.\nNota: non tutte le lingue sono disponibili.\n<b>Sintassi:</b>\n<code>/setlang &lt;codice lingua&gt;</code>
+LanguageSet=Le tue preferenze di lingua sono state salvate.

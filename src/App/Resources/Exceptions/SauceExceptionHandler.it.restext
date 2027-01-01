@@ -1,0 +1,5 @@
+NoApiKeys=Non sono state trovate chiavi API pubbliche per eseguire la ricerca. Riprova più tardi o chiedi nella chat di supporto.
+NotFound=Nessuna fonte trovata. Vuoi provare con <a href="{0}">Google Ricerca Immagini</a> o <a href="{1}">Yandex</a>? Oppure visita il <a href="{2}">sito di SauceNAO</a> per vedere tutti i risultati.
+SupportChat=Chat di supporto
+UnknownError=Si è verificato un errore sconosciuto. Riprova più tardi.
+Busy=SauceNAO è molto occupato al momento. Riprova più tardi o prova a usare il comando /temp.\nSe questo messaggio compare spesso, controlla la <a href="{0}">chat di supporto</a>.

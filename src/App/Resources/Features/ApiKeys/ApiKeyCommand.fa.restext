@@ -1,0 +1,5 @@
+ApiKeyHelp=اگر از قبل حامی <a href="https://www.patreon.com/saucenao">Xamayon</a> (سازنده اصلی saucenao.com) هستید، می‌توانید از کلید API خودتان در این ربات استفاده کنید.\n<pre>/apikey add &lt;name&gt; &lt;apikey&gt; [--public] - افزودن کلید API جدید\n/apikey list - نمایش کلیدهای API ذخیره‌شده\n/apikey delete &lt;apikey_name&gt; - حذف یک کلید API\n/apikey show &lt;apikey_name&gt; - نمایش یک کلید API</pre>
+ApiKeyList=کلیدهای API ذخیره‌شده شما:\n{0}\n\nبا <code>/apikey add</code> کلید جدید اضافه کنید.\nبا <code>/apikey delete &lt;apikey_name&gt;</code> یک کلید را حذف کنید.\nکلید API خود را فراموش کرده‌اید؟ با <code>/apikey show &lt;apikey_name&gt;</code> دوباره آن را ببینید.
+ApiKeyListEmpty=شما هنوز هیچ کلید API اضافه نکرده‌اید. برای افزودن، از <code>/apikey add</code> استفاده کنید.
+ApiKeyDetail=کلید API شما: <code>{0}</code>
+NotFound=کلید API یافت نشد.

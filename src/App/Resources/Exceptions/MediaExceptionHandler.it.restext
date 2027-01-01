@@ -1,0 +1,5 @@
+InvalidPhoto=Questo non sembra un file immagine.
+TooBigFile=Il file è troppo grande. Riprova con un file più piccolo.
+UnsupportedFormat=Il formato del file non è supportato. Riprova con un altro file.
+MissingApplicationUrl=L'azione richiesta non è disponibile al momento perché non è impostato alcun URL dell'applicazione. Riprova più tardi.
+UnknownError=Si è verificato un errore sconosciuto. Riprova più tardi.

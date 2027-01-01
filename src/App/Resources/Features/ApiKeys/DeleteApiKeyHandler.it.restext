@@ -1,0 +1,6 @@
+ApiKeyConfirmDelete=Sei sicuro di voler eliminare la tua chiave API?
+ApiKeyDeleted=La tua chiave API è stata eliminata.
+ApiKeyNotFound=Non hai alcuna chiave API con quel nome.
+DeletionCancelled=Eliminazione annullata.
+Yes=Sì
+No=No

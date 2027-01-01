@@ -1,0 +1,7 @@
+NameAlreadyExists=Hai già una chiave API con questo nome. Usa un nome diverso oppure elimina la chiave esistente.\nOppure usa /cancel se vuoi annullare l'operazione corrente.
+AlreadyExists=Hai già salvato questa chiave API. Provane un'altra oppure usa /cancel per annullare l'operazione.
+NotPremium=L'account SauceNAO associato a questa chiave API utilizza il piano gratuito. Purtroppo gli account gratuiti hanno un limite di richieste per IP, quindi avrai bisogno di un account avanzato (Enhanced) per salvare questa chiave API.\nRiprova con un'altra chiave oppure usa /cancel per annullare l'operazione.
+InvalidKey=La chiave API fornita non è valida. Provane un'altra oppure usa /cancel per annullare l'operazione.
+SearchLimitReached=Ops, la verifica della chiave API non è riuscita a causa dei limiti di richieste. Riprova più tardi.
+CannotValidateKey=Impossibile verificare la chiave API al momento. Riprova più tardi.
+UnknownError=Si è verificato un errore sconosciuto durante il salvataggio della chiave API. Riprova più tardi.

@@ -1,0 +1,12 @@
+Help=<b>Anticheat</b>\n\nImpedisce ai membri del gruppo di cercare immagini inviate dai bot di gioco registrati.\n\n<b>Utilizzo:</b>\n• Rispondi al messaggio di un bot con <code>/anticheats add</code> o <code>/anticheats remove</code>\n• <code>/anticheats add @BotUsername</code> — Blocca un bot\n• <code>/anticheats remove @BotUsername</code> — Sblocca un bot\n• <code>/anticheats list</code> — Mostra i bot bloccati\n• <code>/anticheats clear</code> — Rimuovi tutti i bot bloccati
+ReplyNotABot=Il messaggio a cui hai risposto non è stato inviato da un bot.
+InvalidBotUsername=Inserisci uno username valido per un bot (es. <code>@ExampleBot</code>).
+BotAdded={0} è stato aggiunto alla lista anticheat.
+BotsAdded=I seguenti bot sono stati aggiunti alla lista anticheat: {0}
+BotAlreadyRegistered={0} è già nella lista anticheat.
+BotRemoved={0} è stato rimosso dalla lista anticheat.
+BotsRemoved=I seguenti bot sono stati rimossi dalla lista anticheat: {0}
+BotNotFound=Questo bot non è nella lista anticheat.
+List=<b>Bot bloccati in questo gruppo:</b>\n{0}
+ListEmpty=Al momento non ci sono bot registrati nella lista anticheat.
+ListCleared=La lista anticheat è stata svuotata.

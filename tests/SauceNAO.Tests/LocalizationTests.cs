@@ -8,6 +8,7 @@ using SauceNAO.App.Exceptions;
 using SauceNAO.App.Features.ApiKeys;
 using SauceNAO.App.Features.Sauce;
 using SauceNAO.App.Resources;
+using SauceNAO.App.Services;
 
 namespace SauceNAO.Tests;
 
@@ -26,15 +27,18 @@ public class LocalizationTests
         var languages = new[]
         {
             ("en", "An error occurred while processing your command."),
+            ("ar", "حدث خطأ أثناء معالجة الأمر الخاص بك."),
             ("es", "Ocurrio\u0301 un error al procesar tu comando"),
+            ("fa", "هنگام پردازش دستور شما خطایی رخ داد."),
             ("id", "Terjadi kesalahan saat memproses perintah Anda."),
+            ("it", "Si è verificato un errore durante l'elaborazione del tuo comando."),
             ("pt-br", "Ocorreu um erro ao processar seu comando"),
             ("ru", "При обработке вашей команды произошла ошибка."),
             ("zh-Hans", "处理您的命令时发生错误。"),
         };
 
         var tasks = Enumerable
-            .Range(0, 60)
+            .Range(0, 90)
             .Select(async i =>
             {
                 var (lang, expected) = languages[i % languages.Length];
@@ -88,8 +92,13 @@ public class LocalizationTests
         await Assert.That(idHistoryEmpty.ResourceNotFound).IsFalse();
         await Assert.That(idHistoryEmpty.Value).DoesNotContain("You haven't searched anything yet");
 
-        // MediaExceptionHandler.UnknownError exists across all languages
-        foreach (var lang in new[] { "", "es", "id", "pt-br", "ru", "zh-Hans" })
+        // MediaExceptionHandler.UnknownError and AnticheatService.NoCheating exist across all languages
+        var defaultNoCheating = new BetterStringLocalizer<AnticheatService>(
+            factory,
+            new CultureContext()
+        )["NoCheating"].Value;
+
+        foreach (var lang in new[] { "", "ar", "es", "fa", "id", "it", "pt-br", "ru", "zh-Hans" })
         {
             var ctx = new CultureContext();
             ctx.SetCulture(lang);
@@ -97,6 +106,14 @@ public class LocalizationTests
             var unknown = mediaLocalizer["UnknownError"];
             await Assert.That(unknown.ResourceNotFound).IsFalse();
             await Assert.That(unknown.Value).IsNotEqualTo("UnknownError");
+
+            var anticheatLocalizer = new BetterStringLocalizer<AnticheatService>(factory, ctx);
+            var noCheating = anticheatLocalizer["NoCheating"];
+            await Assert.That(noCheating.ResourceNotFound).IsFalse();
+            if (!string.IsNullOrEmpty(lang))
+            {
+                await Assert.That(noCheating.Value).IsNotEqualTo(defaultNoCheating);
+            }
         }
 
         // DeleteApiKeyHandler.DeletionCancelled exists

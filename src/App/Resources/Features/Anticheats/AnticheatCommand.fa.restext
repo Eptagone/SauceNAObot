@@ -1,0 +1,12 @@
+Help=<b>ضدتقلب</b>\n\nاز جستجوی تصاویر ارسال‌شده توسط ربات‌های بازی ثبت‌شده توسط اعضای گروه جلوگیری می‌کند.\n\n<b>نحوه استفاده:</b>\n• روی پیام یک ربات با <code>/anticheats add</code> یا <code>/anticheats remove</code> ریپلای کنید\n• <code>/anticheats add @BotUsername</code> — مسدود کردن یک ربات\n• <code>/anticheats remove @BotUsername</code> — رفع مسدودیت یک ربات\n• <code>/anticheats list</code> — نمایش ربات‌های مسدودشده\n• <code>/anticheats clear</code> — پاک کردن همه ربات‌های مسدودشده
+ReplyNotABot=پیامی که روی آن ریپلای کردید توسط یک ربات ارسال نشده است.
+InvalidBotUsername=لطفاً یک نام کاربری معتبر برای ربات وارد کنید (مثلاً <code>@ExampleBot</code>).
+BotAdded={0} به فهرست ضدتقلب اضافه شد.
+BotsAdded=ربات‌های زیر به فهرست ضدتقلب اضافه شدند: {0}
+BotAlreadyRegistered={0} از قبل در فهرست ضدتقلب وجود دارد.
+BotRemoved={0} از فهرست ضدتقلب حذف شد.
+BotsRemoved=ربات‌های زیر از فهرست ضدتقلب حذف شدند: {0}
+BotNotFound=این ربات در فهرست ضدتقلب نیست.
+List=<b>ربات‌های مسدودشده در این گروه:</b>\n{0}
+ListEmpty=در حال حاضر هیچ رباتی در فهرست ضدتقلب ثبت نشده است.
+ListCleared=فهرست ضدتقلب پاک شد.

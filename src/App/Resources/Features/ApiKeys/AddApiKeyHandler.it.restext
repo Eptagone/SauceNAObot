@@ -1,0 +1,6 @@
+AskForName=Inserisci un nome per la tua chiave API:\nDigita /cancel per annullare.
+AskForKey=Inviami la tua nuova chiave API. È possibile aggiungere solo chiavi Premium.
+AskForShare=Vuoi condividere la tua chiave API per le ricerche pubbliche? Se accetti, il bot la userà per trovare le fonti per tutti gli utenti del bot.
+AddSuccess=La tua chiave API è stata salvata con successo.
+Yes=Sì
+No=No

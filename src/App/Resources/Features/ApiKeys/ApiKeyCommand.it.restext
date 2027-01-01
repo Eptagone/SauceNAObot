@@ -1,0 +1,5 @@
+ApiKeyHelp=Se supporti già <a href="https://www.patreon.com/saucenao">Xamayon</a> (il creatore originale di saucenao.com), puoi usare la tua chiave API con il bot.\n<pre>/apikey add &lt;name&gt; &lt;apikey&gt; [--public] - Aggiunge una nuova chiave API\n/apikey list - Elenca le tue chiavi API salvate\n/apikey delete &lt;apikey_name&gt; - Elimina una chiave API\n/apikey show &lt;apikey_name&gt; - Mostra una chiave API</pre>
+ApiKeyList=Le tue chiavi API salvate:\n{0}\n\nAggiungine una nuova usando <code>/apikey add</code>.\nRimuovi una chiave usando <code>/apikey delete &lt;apikey_name&gt;</code>.\nHai dimenticato la tua chiave API? Usa <code>/apikey show &lt;apikey_name&gt;</code> per visualizzarla di nuovo.
+ApiKeyListEmpty=Non hai ancora aggiunto alcuna chiave API. Usa <code>/apikey add</code> per aggiungerne una.
+ApiKeyDetail=La tua chiave API è: <code>{0}</code>
+NotFound=Chiave API non trovata.

@@ -1,0 +1,3 @@
+HistoryHelp=Il bot salva le tue ricerche così puoi inviare le stesse immagini con la fonte tramite il bot. Le fonti vengono eliminate periodicamente.\nSe vuoi cancellare subito la cronologia, digita <code>/history clear</code>.
+HistoryHelpButton=Visualizza la cronologia delle ricerche
+HistoryCleared=La tua cronologia delle ricerche è stata cancellata.

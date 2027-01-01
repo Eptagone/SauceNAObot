@@ -1,0 +1,12 @@
+Help=<b>مكافحة الغش</b>\n\nامنع أعضاء المجموعة من البحث عن الصور المرسلة من بوتات الألعاب المسجلة.\n\n<b>الاستخدام:</b>\n• رد على رسالة بوت باستخدام <code>/anticheats add</code> أو <code>/anticheats remove</code>\n• <code>/anticheats add @BotUsername</code> — حظر بوت\n• <code>/anticheats remove @BotUsername</code> — إلغاء حظر بوت\n• <code>/anticheats list</code> — عرض البوتات المحظورة\n• <code>/anticheats clear</code> — إزالة جميع البوتات المحظورة
+ReplyNotABot=الرسالة التي رددت عليها لم يُرسلها بوت.
+InvalidBotUsername=يرجى إدخال اسم مستخدم صالح لبوت (مثال: <code>@ExampleBot</code>).
+BotAdded=تمت إضافة {0} إلى قائمة مكافحة الغش.
+BotsAdded=تمت إضافة البوتات التالية إلى قائمة مكافحة الغش: {0}
+BotAlreadyRegistered={0} موجود بالفعل في قائمة مكافحة الغش.
+BotRemoved=تمت إزالة {0} من قائمة مكافحة الغش.
+BotsRemoved=تمت إزالة البوتات التالية من قائمة مكافحة الغش: {0}
+BotNotFound=هذا البوت غير موجود في قائمة مكافحة الغش.
+List=<b>البوتات المحظورة في هذه المجموعة:</b>\n{0}
+ListEmpty=لا توجد بوتات مسجلة حالياً في قائمة مكافحة الغش.
+ListCleared=تم مسح قائمة مكافحة الغش.
