@@ -14,15 +14,18 @@ This bot was created by a third party to use SauceNAO on Telegram. The project h
 
 - Personal search history using inline. Forward the multimedia you've searched along with the sauce to your groups or channels.
 
+- **Anticheats (groups):** Group administrators can register game bots with `/anticheats` so members can't cheat by searching images sent or forwarded from those bots (blocks both SauceNAO searches and `/temp`).
+
 ## Command List
 
-| Name    | Description                         | How to Use                       |
-| :------ | :---------------------------------- | :------------------------------- |
-| apikeys | Manage your apikeys                 | **/apikey** _args_               |
-| help    | Help                                | **/help** _args_                 |
-| history | Manage your sauces                  | **/help** _args_                 |
-| sauce   | Look for the image source           | Reply to a image with **/sauce** |
-| temp    | Create a temporary link to an image | Reply to a image with **/temp**  |
+| Name       | Description                                                     | How to Use                                                    |
+| :--------- | :-------------------------------------------------------------- | :------------------------------------------------------------ |
+| anticheats | Block image searches from registered game bots (group admins)   | **/anticheats** _add \| remove \| list \| clear_              |
+| apikeys    | Manage your apikeys                                             | **/apikeys** _args_                                           |
+| help       | Help                                                            | **/help** _args_                                              |
+| history    | Manage your sauces                                              | **/history** _args_                                           |
+| sauce      | Look for the image source                                       | Reply to a image with **/sauce**                              |
+| temp       | Create a temporary link to an image                             | Reply to a image with **/temp**                               |
 
 ## Support me
 
