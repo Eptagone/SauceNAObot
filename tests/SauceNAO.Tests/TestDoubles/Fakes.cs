@@ -437,3 +437,86 @@ sealed class FakeUpdateHandlerPool : IUpdateHandlerPool
 
     public void QueueUpdate(Update update) => this.Updates.Enqueue(update);
 }
+
+sealed class FakeAnticheatService(bool shouldBlock = false) : IAnticheatService
+{
+    public int CallCount { get; private set; }
+
+    public Task<bool> TryBlockAsync(
+        Message requestMessage,
+        Message mediaMessage,
+        CancellationToken cancellationToken = default
+    )
+    {
+        this.CallCount++;
+        return Task.FromResult(shouldBlock);
+    }
+}
+
+sealed class FakeAnticheatBotRepository(IEnumerable<AnticheatBot>? initial = null)
+    : IAnticheatBotRepository
+{
+    public List<AnticheatBot> Bots { get; } = [.. (initial ?? [])];
+    public int UpdateCount { get; private set; }
+
+    public Task<int> ClearGroupAsync(int groupId, CancellationToken cancellationToken = default)
+    {
+        var removed = this.Bots.RemoveAll(b => b.GroupId == groupId);
+        return Task.FromResult(removed);
+    }
+
+    public Task<int> CountAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(this.Bots.Count);
+
+    public Task DeleteAsync(AnticheatBot entity, CancellationToken cancellationToken = default)
+    {
+        this.Bots.Remove(entity);
+        return Task.CompletedTask;
+    }
+
+    public Task<AnticheatBot?> FindAsync(
+        int groupId,
+        long? botUserId,
+        string? botUsername,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var normalized = string.IsNullOrWhiteSpace(botUsername)
+            ? null
+            : botUsername.Trim().TrimStart('@').ToLowerInvariant();
+        var match = this.Bots.FirstOrDefault(b =>
+            b.GroupId == groupId
+            && (
+                (botUserId != null && b.BotUserId == botUserId)
+                || (normalized != null && b.BotUsername == normalized)
+            )
+        );
+        return Task.FromResult(match);
+    }
+
+    public Task<IReadOnlyList<AnticheatBot>> GetByGroupIdAsync(
+        int groupId,
+        CancellationToken cancellationToken = default
+    ) =>
+        Task.FromResult<IReadOnlyList<AnticheatBot>>(
+            this.Bots.Where(b => b.GroupId == groupId).OrderBy(b => b.BotUsername).ToList()
+        );
+
+    public Task<AnticheatBot> InsertAsync(
+        AnticheatBot entity,
+        CancellationToken cancellationToken = default
+    )
+    {
+        this.Bots.Add(entity);
+        return Task.FromResult(entity);
+    }
+
+    public Task<AnticheatBot> UpdateAsync(
+        AnticheatBot entity,
+        CancellationToken cancellationToken = default
+    )
+    {
+        this.UpdateCount++;
+        return Task.FromResult(entity);
+    }
+}

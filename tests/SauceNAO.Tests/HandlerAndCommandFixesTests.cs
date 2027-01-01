@@ -209,6 +209,7 @@ public class HandlerAndCommandFixesTests
             new FakeSearchHistoryRepository(),
             new FakeMediaFileRepository(),
             new FakeApiKeyRepository(),
+            new FakeAnticheatService(),
             new BetterStringLocalizer<SauceHandler>(factory, cultureContext)
         );
 
@@ -246,6 +247,7 @@ public class HandlerAndCommandFixesTests
             historyRepo,
             new FakeMediaFileRepository(),
             new FakeApiKeyRepository(),
+            new FakeAnticheatService(),
             new BetterStringLocalizer<SauceHandler>(factory, cultureContext)
         );
 
