@@ -1,2 +1,2 @@
-Help=向我发送一张图片（图片、GIF 或贴纸），我将尝试使用 SauceNAO API 进行反向搜索。<i>如果我在群组中，请使用 /sauce 回复图片</i>。
+Help=向我发送一张图片（照片、GIF、视频或贴纸），我将尝试使用 SauceNAO API 进行反向搜索。\n\n<b>使用提示：</b>\n• 在群组中，使用 <code>/sauce</code> 回复图片（或 @ 提及我）。\n• 可指定相似度（10–90）或直接按图片链接搜索：<code>/sauce 70</code>、<code>/sauce https://...</code> 或 <code>/sauce 70 https://...</code>。\n• 使用 <code>/temp</code> 获取 Google、Yandex 和 SauceNAO 搜索链接。\n• 在私聊中使用 <code>/history</code> 浏览、搜索或清除搜索历史。\n• 在私聊中使用 <code>/apikeys</code> 管理 API 密钥，使用 <code>/setlang</code> 切换语言。\n• 群组管理员可使用 <code>/anticheats</code> 屏蔽对游戏机器人图片的搜图。
 SupportChat=支持聊天
