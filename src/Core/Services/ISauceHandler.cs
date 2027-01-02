@@ -33,6 +33,20 @@ public interface ISauceHandler
     );
 
     /// <summary>
+    /// Perform the sauce search using a direct public image URL.
+    /// </summary>
+    /// <param name="message">The command message</param>
+    /// <param name="imageUrl">A validated public HTTP(S) image URL</param>
+    /// <param name="similarity">The similarity threshold</param>
+    /// <param name="cancellationToken">A cancellation token to cancel the operation</param>
+    Task HandleUrlAsync(
+        Message message,
+        string imageUrl,
+        float similarity = 55,
+        CancellationToken cancellationToken = default
+    );
+
+    /// <summary>
     /// Build the sauce info and keyboard for the given sauces
     /// </summary>
     /// <param name="sauces">List of sauces</param>

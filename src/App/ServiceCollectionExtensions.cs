@@ -138,6 +138,7 @@ static class ServiceCollectionExtensions
         // Registers workers
         services.AddHostedService<SetupWorker>();
         services.AddHostedService<LongPollingWorker>();
+        services.AddHostedService<HistoryCleanupWorker>();
 
         return services;
     }

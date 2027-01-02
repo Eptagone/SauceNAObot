@@ -48,4 +48,15 @@ public interface ISearchHistoryRepository : IRepository<SearchRecord>
     /// <param name="cancellationToken">A <see cref="CancellationToken"/> to cancel the operation.</param>
     /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     Task ClearUserHistoryAsync(long userId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Deletes search records whose last search timestamp (<c>UpdatedAt</c>) is older than <paramref name="cutoff"/>.
+    /// </summary>
+    /// <param name="cutoff">Records strictly older than this UTC timestamp are deleted.</param>
+    /// <param name="cancellationToken">A <see cref="CancellationToken"/> to cancel the operation.</param>
+    /// <returns>The number of deleted search records.</returns>
+    Task<int> DeleteOlderThanAsync(
+        DateTimeOffset cutoff,
+        CancellationToken cancellationToken = default
+    );
 }

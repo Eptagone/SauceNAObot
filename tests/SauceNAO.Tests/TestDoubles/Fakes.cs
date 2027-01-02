@@ -291,6 +291,11 @@ sealed class FakeSearchHistoryRepository : ISearchHistoryRepository
     public Task ClearUserHistoryAsync(long userId, CancellationToken cancellationToken = default) =>
         Task.CompletedTask;
 
+    public Task<int> DeleteOlderThanAsync(
+        DateTimeOffset cutoff,
+        CancellationToken cancellationToken = default
+    ) => Task.FromResult(0);
+
     public Task<int> CountAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult(0);
 
@@ -339,6 +344,11 @@ sealed class FakeMediaFileRepository : IMediaFileRepository
         string fileUniqueId,
         CancellationToken cancellationToken
     ) => Task.FromResult<MediaFile?>(null);
+
+    public Task<int> DeleteUnreferencedOlderThanAsync(
+        DateTimeOffset cutoff,
+        CancellationToken cancellationToken = default
+    ) => Task.FromResult(0);
 
     public Task<MediaFile> InsertAsync(
         MediaFile entity,

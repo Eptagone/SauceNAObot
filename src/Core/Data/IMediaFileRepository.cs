@@ -20,4 +20,16 @@ public interface IMediaFileRepository : IRepository<MediaFile>
         string fileUniqueId,
         CancellationToken cancellationToken
     );
+
+    /// <summary>
+    /// Deletes media files that are not referenced by any search record and whose <c>UpdatedAt</c>
+    /// timestamp is strictly older than <paramref name="cutoff"/>.
+    /// </summary>
+    /// <param name="cutoff">Unreferenced media files strictly older than this UTC timestamp are deleted.</param>
+    /// <param name="cancellationToken">A <see cref="CancellationToken"/> to cancel the operation.</param>
+    /// <returns>The number of deleted media files.</returns>
+    Task<int> DeleteUnreferencedOlderThanAsync(
+        DateTimeOffset cutoff,
+        CancellationToken cancellationToken = default
+    );
 }

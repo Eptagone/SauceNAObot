@@ -31,6 +31,11 @@ public class MediaExtractorTests
             CancellationToken cancellationToken
         ) => Task.FromResult(existing?.FileUniqueId == fileUniqueId ? existing : null);
 
+        public Task<int> DeleteUnreferencedOlderThanAsync(
+            DateTimeOffset cutoff,
+            CancellationToken cancellationToken = default
+        ) => Task.FromResult(0);
+
         public Task<MediaFile> InsertAsync(
             MediaFile entity,
             CancellationToken cancellationToken = default

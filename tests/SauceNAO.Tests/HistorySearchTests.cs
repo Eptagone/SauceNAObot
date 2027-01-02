@@ -46,6 +46,11 @@ public class HistorySearchTests
             return Task.CompletedTask;
         }
 
+        public Task<int> DeleteOlderThanAsync(
+            DateTimeOffset cutoff,
+            CancellationToken cancellationToken = default
+        ) => Task.FromResult(0);
+
         public Task<int> CountAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult(records.Count);
 

@@ -123,4 +123,12 @@ sealed class SearchHistoryRepository(SnaoDbContext context)
         context
             .SearchRecords.Where(s => s.User.UserId == userId)
             .ExecuteDeleteAsync(cancellationToken);
+
+    public Task<int> DeleteOlderThanAsync(
+        DateTimeOffset cutoff,
+        CancellationToken cancellationToken = default
+    ) =>
+        context
+            .SearchRecords.Where(s => s.UpdatedAt < cutoff)
+            .ExecuteDeleteAsync(cancellationToken);
 }

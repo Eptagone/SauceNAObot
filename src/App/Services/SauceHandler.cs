@@ -122,18 +122,7 @@ sealed class SauceHandler(
             return;
         }
 
-        var privateKeys = await apiKeyRepository.GetByUserIdAsync(
-            message.From!.Id,
-            cancellationToken
-        );
-        var publicKeys = await apiKeyRepository.GetPublicKeysAsync(cancellationToken);
-        var apiKeys = privateKeys.Concat(publicKeys).ToArray();
-        if (apiKeys.Length == 0)
-        {
-            throw new NoApiKeysException(message);
-        }
-        Random.Shared.Shuffle(apiKeys);
-
+        var apiKeys = await this.GetShuffledApiKeysAsync(message, cancellationToken);
         var user = await contextProvider.LoadAsync(message, cancellationToken);
         var sentMessage = await client.SendMessageAsync(
             localizer["Searching"],
@@ -158,37 +147,142 @@ sealed class SauceHandler(
             throw;
         }
 
+        var allSauces = await this.SearchWithApiKeysAsync(
+            message,
+            sentMessage,
+            apiKeys,
+            searchUrl,
+            cancellationToken
+        );
+        target.Media.Sauces = [.. allSauces];
+        await mediaRepository.UpdateAsync(target.Media, cancellationToken);
+
+        var matchingSauces = allSauces.Where(s => s.Similarity >= similarity).ToList();
+        if (matchingSauces.Count == 0)
+        {
+            throw new SauceNotFoundException(
+                message,
+                await urlGenerator.GenerateSafeAsync(target, cancellationToken)
+            )
+            {
+                SentMessage = sentMessage,
+            };
+        }
+
+        var (resultText, resultKeyboard) = this.CookSauces(matchingSauces);
+        await client.EditMessageTextAsync(
+            message.Chat.Id,
+            sentMessage.MessageId,
+            text: resultText,
+            parseMode: FormatStyles.HTML,
+            replyMarkup: resultKeyboard,
+            cancellationToken: cancellationToken
+        );
+        await this.UpdateHistoryAsync(user, target.Media, similarity, cancellationToken);
+    }
+
+    public async Task HandleUrlAsync(
+        Message message,
+        string imageUrl,
+        float similarity = 55,
+        CancellationToken cancellationToken = default
+    )
+    {
+        if (
+            await anticheat.TryBlockAsync(
+                message,
+                message.ReplyToMessage ?? message,
+                cancellationToken
+            )
+        )
+        {
+            return;
+        }
+
+        await client.SendChatActionAsync(
+            message.Chat.Id,
+            ChatActions.Typing,
+            cancellationToken: cancellationToken
+        );
+
+        var apiKeys = await this.GetShuffledApiKeysAsync(message, cancellationToken);
+        await contextProvider.LoadAsync(message, cancellationToken);
+        var sentMessage = await client.SendMessageAsync(
+            localizer["Searching"],
+            chatId: message.Chat.Id,
+            parseMode: FormatStyles.HTML,
+            replyParameters: new()
+            {
+                AllowSendingWithoutReply = true,
+                MessageId = message.ReplyToMessage?.MessageId ?? message.MessageId,
+            },
+            cancellationToken: cancellationToken
+        );
+
+        var allSauces = await this.SearchWithApiKeysAsync(
+            message,
+            sentMessage,
+            apiKeys,
+            imageUrl,
+            cancellationToken
+        );
+        var matchingSauces = allSauces.Where(s => s.Similarity >= similarity).ToList();
+        if (matchingSauces.Count == 0)
+        {
+            throw new SauceNotFoundException(message, Uri.EscapeDataString(imageUrl))
+            {
+                SentMessage = sentMessage,
+            };
+        }
+
+        var (resultText, resultKeyboard) = this.CookSauces(matchingSauces);
+        await client.EditMessageTextAsync(
+            message.Chat.Id,
+            sentMessage.MessageId,
+            text: resultText,
+            parseMode: FormatStyles.HTML,
+            replyMarkup: resultKeyboard,
+            cancellationToken: cancellationToken
+        );
+    }
+
+    private async Task<ApiKey[]> GetShuffledApiKeysAsync(
+        Message message,
+        CancellationToken cancellationToken
+    )
+    {
+        var privateKeys = await apiKeyRepository.GetByUserIdAsync(
+            message.From!.Id,
+            cancellationToken
+        );
+        var publicKeys = await apiKeyRepository.GetPublicKeysAsync(cancellationToken);
+        var apiKeys = privateKeys.Concat(publicKeys).ToArray();
+        if (apiKeys.Length == 0)
+        {
+            throw new NoApiKeysException(message);
+        }
+
+        Random.Shared.Shuffle(apiKeys);
+        return apiKeys;
+    }
+
+    private async Task<IReadOnlyList<Sauce>> SearchWithApiKeysAsync(
+        Message message,
+        Message sentMessage,
+        ApiKey[] apiKeys,
+        string searchUrl,
+        CancellationToken cancellationToken
+    )
+    {
         SauceNAOException? lastException = null;
         for (int i = 0; i < apiKeys.Length; i++)
         {
             var key = apiKeys[i];
             try
             {
-                var sauces = await snao.SearchByUrlAsync(searchUrl, key.Value, cancellationToken);
-                target.Media.Sauces = [.. sauces];
-                await mediaRepository.UpdateAsync(target.Media, cancellationToken);
-                sauces = sauces.Where(s => s.Similarity >= similarity);
-                if (!sauces.Any())
-                {
-                    throw new SauceNotFoundException(
-                        message,
-                        await urlGenerator.GenerateSafeAsync(target, cancellationToken)
-                    )
-                    {
-                        SentMessage = sentMessage,
-                    };
-                }
-                var (text, keyboard) = this.CookSauces(sauces);
-                await client.EditMessageTextAsync(
-                    message.Chat.Id,
-                    sentMessage.MessageId,
-                    text: text,
-                    parseMode: FormatStyles.HTML,
-                    replyMarkup: keyboard,
-                    cancellationToken: cancellationToken
-                );
-                await this.UpdateHistoryAsync(user, target.Media, similarity, cancellationToken);
-                return;
+                return (
+                    await snao.SearchByUrlAsync(searchUrl, key.Value, cancellationToken)
+                ).ToList();
             }
             catch (SearchLimitReachedException exp)
             {
@@ -197,7 +291,6 @@ sealed class SauceHandler(
                 {
                     throw new SauceException(message, exp) { SentMessage = sentMessage };
                 }
-                continue;
             }
             catch (InvalidApiKeyException exp)
             {
@@ -207,11 +300,6 @@ sealed class SauceHandler(
                 {
                     throw new SauceException(message, exp) { SentMessage = sentMessage };
                 }
-                continue;
-            }
-            catch (SauceNotFoundException)
-            {
-                throw;
             }
             catch (SauceNAOException exp)
             {

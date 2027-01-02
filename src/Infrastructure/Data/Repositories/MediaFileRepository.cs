@@ -44,4 +44,15 @@ sealed class MediaFileRepository(SnaoDbContext context)
         await transaction.CommitAsync(cancellationToken);
         return updated;
     }
+
+    /// <inheritdoc/>
+    public Task<int> DeleteUnreferencedOlderThanAsync(
+        DateTimeOffset cutoff,
+        CancellationToken cancellationToken = default
+    ) =>
+        context
+            .MediaFiles.Where(m =>
+                m.UpdatedAt < cutoff && !context.SearchRecords.Any(s => s.Media.Id == m.Id)
+            )
+            .ExecuteDeleteAsync(cancellationToken);
 }
