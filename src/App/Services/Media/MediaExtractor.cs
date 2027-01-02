@@ -9,7 +9,7 @@ using SauceNAO.Core.Models;
 using SauceNAO.Core.Services;
 using Telegram.BotAPI.AvailableTypes;
 
-namespace SauceNAO.App.Services;
+namespace SauceNAO.App.Services.Media;
 
 sealed class MediaExtractor(IMediaFileRepository mediaRepository) : IMediaExtractor
 {

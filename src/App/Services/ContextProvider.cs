@@ -4,7 +4,6 @@
 using SauceNAO.App.Resources;
 using SauceNAO.Core.Data;
 using SauceNAO.Core.Entities;
-using SauceNAO.Core.Entities.UserAggregate;
 using SauceNAO.Core.Services;
 using Telegram.BotAPI;
 using Telegram.BotAPI.AvailableTypes;

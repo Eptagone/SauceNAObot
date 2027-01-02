@@ -10,7 +10,7 @@ using SauceNAO.App.Features.Misc;
 using SauceNAO.App.Features.Sauce;
 using SauceNAO.App.Resources;
 using SauceNAO.App.Services;
-using SauceNAO.Core.Entities.UserAggregate;
+using SauceNAO.Core.Entities;
 using SauceNAO.Core.Exceptions;
 using SauceNAO.Core.Exceptions.ApiKeys;
 using SauceNAO.Core.Models;

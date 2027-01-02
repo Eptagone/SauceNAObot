@@ -50,29 +50,19 @@ class HistoryCommand(
                         cancellationToken
                     );
 
-                    await client.SendMessageAsync(
+                    await client.ReplyAsync(
+                        message,
                         localizer["HistoryCleared"],
-                        chatId: message.Chat.Id,
-                        replyParameters: new()
-                        {
-                            AllowSendingWithoutReply = true,
-                            MessageId = message.MessageId,
-                        },
                         cancellationToken: cancellationToken
                     );
                     break;
 
                 default:
                     var initialQuery = args.Length > 0 ? string.Join(' ', args) : string.Empty;
-                    await client.SendMessageAsync(
+                    await client.ReplyAsync(
+                        message,
                         localizer["HistoryHelp"],
-                        chatId: message.Chat.Id,
                         parseMode: FormatStyles.HTML,
-                        replyParameters: new ReplyParameters
-                        {
-                            MessageId = message.MessageId,
-                            AllowSendingWithoutReply = true,
-                        },
                         replyMarkup: new InlineKeyboardMarkup(
                             new InlineKeyboardBuilder().AppendSwitchInlineQueryCurrentChat(
                                 localizer["HistoryHelpButton"],

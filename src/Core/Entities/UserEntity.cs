@@ -4,7 +4,7 @@
 using System.ComponentModel.DataAnnotations;
 using SauceNAO.Core.Entities.Abstractions;
 
-namespace SauceNAO.Core.Entities.UserAggregate;
+namespace SauceNAO.Core.Entities;
 
 /// <summary>
 /// Represents a user on Telegram.

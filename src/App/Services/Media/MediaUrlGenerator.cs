@@ -14,7 +14,7 @@ using Telegram.BotAPI.AvailableTypes;
 using Telegram.BotAPI.Extensions;
 using TelegramFile = Telegram.BotAPI.AvailableTypes.File;
 
-namespace SauceNAO.App.Services;
+namespace SauceNAO.App.Services.Media;
 
 sealed class MediaUrlGenerator(
     IOptions<AppConfiguration> appOptions,

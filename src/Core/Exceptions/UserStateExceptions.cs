@@ -12,3 +12,17 @@ namespace SauceNAO.Core.Exceptions;
 /// <param name="innerException">The inner exception, if any</param>
 public abstract class UserStateException(Message receivedMessage, Exception? innerException = null)
     : MessageException(receivedMessage, innerException) { }
+
+/// <summary>
+/// Thrown when the user has cancelled the current user state
+/// </summary>
+/// <param name="receivedMessage">The message sent by the user that triggered the exception</param>
+public sealed class UserStateCancelledException(Message receivedMessage)
+    : UserStateException(receivedMessage) { }
+
+/// <summary>
+/// Thrown when the user attempts to use a command that is not allowed in the current user state
+/// </summary>
+/// <param name="receivedMessage">The message sent by the user that triggered the exception</param>
+public sealed class UserStateDisallowedCommandException(Message receivedMessage)
+    : UserStateException(receivedMessage) { }

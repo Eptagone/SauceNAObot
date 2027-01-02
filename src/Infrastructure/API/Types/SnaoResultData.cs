@@ -36,12 +36,9 @@ internal sealed class SnaoResultData
     public int? GelbooruId { get; set; }
     public int? KonachanId { get; set; }
 
-    [JsonConverter(typeof(StringToIntConverter))]
     public int? MdId { get; set; }
     public int? MuId { get; set; }
     public uint? MalId { get; set; }
-
-    [JsonConverter(typeof(StringToIntConverter))]
     public int? DaId { get; set; }
     public string? AsProject { get; set; }
 }

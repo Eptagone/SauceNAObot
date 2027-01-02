@@ -7,7 +7,7 @@ using SauceNAO.Core.Services;
 using Telegram.BotAPI;
 using Telegram.BotAPI.GettingUpdates;
 
-namespace SauceNAO.App;
+namespace SauceNAO.App.Workers;
 
 class LongPollingWorker(
     IOptions<AppConfiguration> appOptions,

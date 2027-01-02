@@ -95,15 +95,10 @@ sealed class ApiKeyCommand(
                                     .Aggregate((a, b) => $"{a}\n{b}")
                             ]
                             : localizer["ApiKeyListEmpty"];
-                        await client.SendMessageAsync(
+                        await client.ReplyAsync(
+                            message,
                             text,
-                            chatId: message.Chat.Id,
                             parseMode: FormatStyles.HTML,
-                            replyParameters: new()
-                            {
-                                AllowSendingWithoutReply = true,
-                                MessageId = message.MessageId,
-                            },
                             cancellationToken: cancellationToken
                         );
                     }
@@ -129,32 +124,22 @@ sealed class ApiKeyCommand(
                         var value = apiKeys.FirstOrDefault(k => k.Name == name)?.Value;
                         if (string.IsNullOrEmpty(value))
                         {
-                            await client.SendMessageAsync(
+                            await client.ReplyAsync(
+                                message,
                                 localizer["NotFound"],
-                                chatId: message.Chat.Id,
                                 parseMode: FormatStyles.HTML,
-                                replyParameters: new()
-                                {
-                                    AllowSendingWithoutReply = true,
-                                    MessageId = message.MessageId,
-                                },
                                 cancellationToken: cancellationToken
                             );
                         }
                         else
                         {
-                            await client.SendMessageAsync(
+                            await client.ReplyAsync(
+                                message,
                                 localizer[
                                     "ApiKeyDetail",
                                     HtmlTextFormatter.EncodeHtmlCharacters(value)
                                 ],
-                                chatId: message.Chat.Id,
                                 parseMode: FormatStyles.HTML,
-                                replyParameters: new()
-                                {
-                                    AllowSendingWithoutReply = true,
-                                    MessageId = message.MessageId,
-                                },
                                 cancellationToken: cancellationToken
                             );
                         }
@@ -164,16 +149,11 @@ sealed class ApiKeyCommand(
                 case "help":
                 default:
                     {
-                        await client.SendMessageAsync(
+                        await client.ReplyAsync(
+                            message,
                             localizer["ApiKeyHelp"],
-                            chatId: message.Chat.Id,
                             parseMode: FormatStyles.HTML,
-                            linkPreviewOptions: new() { IsDisabled = true },
-                            replyParameters: new()
-                            {
-                                AllowSendingWithoutReply = true,
-                                MessageId = message.MessageId,
-                            },
+                            disableLinkPreview: true,
                             cancellationToken: cancellationToken
                         );
                     }

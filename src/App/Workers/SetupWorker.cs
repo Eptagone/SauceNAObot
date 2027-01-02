@@ -11,7 +11,7 @@ using Telegram.BotAPI.AvailableTypes;
 using Telegram.BotAPI.Extensions.Commands;
 using Telegram.BotAPI.GettingUpdates;
 
-namespace SauceNAO.App;
+namespace SauceNAO.App.Workers;
 
 sealed class SetupWorker(
     IServiceProvider serviceProvider,

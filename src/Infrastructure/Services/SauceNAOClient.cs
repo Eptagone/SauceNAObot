@@ -5,6 +5,7 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Web;
 using Microsoft.Extensions.Caching.Distributed;
 using SauceNAO.Core.Exceptions.Sauce;
@@ -25,6 +26,7 @@ class SauceNAOClient(HttpClient httpClient, IDistributedCache cache) : ISauceNAO
     private static readonly JsonSerializerOptions jsonSerializerOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
+        NumberHandling = JsonNumberHandling.AllowReadingFromString,
     };
 
     /// <inheritdoc/>

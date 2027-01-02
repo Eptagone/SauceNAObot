@@ -68,4 +68,62 @@ public class SauceNAOClientTests
         await Assert.That(cache.Keys.Count).IsEqualTo(1);
         await Assert.That(cache.Keys.Single()).DoesNotContain(secretApiKey);
     }
+
+    [Test]
+    public async Task SearchByUrlAsync_DeserializesStringNumbersWithBuiltInJsonNumberHandling()
+    {
+        const string payload = """
+            {
+              "header": {
+                "user_id": "42",
+                "account_type": "2",
+                "short_limit": "20",
+                "long_limit": "300",
+                "long_remaining": 299,
+                "short_remaining": 19,
+                "status": 0
+              },
+              "results": [
+                {
+                  "header": {
+                    "similarity": "91.52",
+                    "thumbnail": "https://img.example/thumb.jpg",
+                    "index_id": 5,
+                    "index_name": "Index #5: pixiv Images"
+                  },
+                  "data": {
+                    "title": "Moonlight",
+                    "author": "Artist",
+                    "md_id": null,
+                    "da_id": "12345",
+                    "ext_urls": ["https://www.pixiv.net/artworks/99"]
+                  }
+                }
+              ]
+            }
+            """;
+
+        var handler = new StubHttpMessageHandler(
+            (_, _) =>
+                Task.FromResult(
+                    new HttpResponseMessage(HttpStatusCode.OK)
+                    {
+                        Content = new StringContent(payload, Encoding.UTF8, "application/json"),
+                    }
+                )
+        );
+        using var httpClient = new HttpClient(handler)
+        {
+            BaseAddress = new Uri(SauceNAOClient.SAUCENAO_ENDPOINT),
+        };
+        var client = new SauceNAOClient(httpClient, new InMemoryDistributedCache());
+
+        var results = (
+            await client.SearchByUrlAsync("https://example.com/img.png", "key")
+        ).ToList();
+        await Assert.That(results.Count).IsEqualTo(1);
+        await Assert.That(results[0].Similarity).IsEqualTo(91.52f);
+        await Assert.That(results[0].Title).IsEqualTo("Moonlight");
+        await Assert.That(results[0].Author).IsEqualTo("Artist");
+    }
 }

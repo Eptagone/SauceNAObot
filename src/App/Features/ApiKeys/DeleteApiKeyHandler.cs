@@ -107,16 +107,17 @@ sealed class DeleteApiKeyHandler(
             await apiKeyRepository.DeleteAsync(apiKey, cancellationToken);
         }
         await this.ClearStateAsync(message, cancellationToken);
-        await client.SendMessageAsync(
+        await client.ReplyAsync(
+            message,
             localizer["ApiKeyDeleted"],
-            chatId: message.Chat.Id,
             parseMode: FormatStyles.HTML,
-            replyParameters: new()
-            {
-                AllowSendingWithoutReply = true,
-                MessageId = message.MessageId,
-            },
             cancellationToken: cancellationToken
         );
     }
+}
+
+record DeleteApiKeyState(string? Name)
+{
+    public string? Name { get; set; } = Name;
+    public bool ConfirmDelete { get; set; }
 }

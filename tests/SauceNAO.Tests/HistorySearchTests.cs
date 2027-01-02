@@ -11,7 +11,6 @@ using SauceNAO.App.Services;
 using SauceNAO.Core;
 using SauceNAO.Core.Data;
 using SauceNAO.Core.Entities;
-using SauceNAO.Core.Entities.UserAggregate;
 using SauceNAO.Core.Models;
 using SauceNAO.Infrastructure.Data;
 using SauceNAO.Infrastructure.Data.Repositories;

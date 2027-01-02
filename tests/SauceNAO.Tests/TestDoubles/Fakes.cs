@@ -7,7 +7,6 @@ using Microsoft.Extensions.Caching.Distributed;
 using SauceNAO.App.Resources;
 using SauceNAO.Core.Data;
 using SauceNAO.Core.Entities;
-using SauceNAO.Core.Entities.UserAggregate;
 using SauceNAO.Core.Models;
 using SauceNAO.Core.Services;
 using Telegram.BotAPI;

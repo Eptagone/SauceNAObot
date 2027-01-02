@@ -4,8 +4,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using SauceNAO.App;
 using SauceNAO.App.Services;
+using SauceNAO.App.Services.Media;
+using SauceNAO.App.Workers;
 using SauceNAO.Core.Configuration;
 using SauceNAO.Core.Exceptions;
 using SauceNAO.Tests.TestDoubles;

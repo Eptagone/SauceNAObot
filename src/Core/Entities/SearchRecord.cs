@@ -3,7 +3,7 @@
 
 using SauceNAO.Core.Entities.Abstractions;
 
-namespace SauceNAO.Core.Entities.UserAggregate;
+namespace SauceNAO.Core.Entities;
 
 /// <summary>
 /// Represents a single entry in a user's search history.

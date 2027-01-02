@@ -1,26 +1,15 @@
 // Copyright (c) 2026 Quetzal Rivera.
 // Licensed under the GNU General Public License v3.0, See LICENCE in the project root for license information.
 
-using System.Text.Json.Serialization;
-using SauceNAO.Infrastructure.API.Converters;
-
 namespace SauceNAO.Infrastructure.API.Types;
 
 internal sealed class SnaoApiResponseHeader
 {
     public int Status { get; set; }
-
-    [JsonConverter(typeof(StringToIntConverter))]
     public int UserId { get; set; }
-
-    [JsonConverter(typeof(StringToIntConverter))]
     public int AccountType { get; set; }
-
-    [JsonConverter(typeof(StringToIntConverter))]
     public int ShortLimit { get; set; }
     public int ShortRemaining { get; set; }
-
-    [JsonConverter(typeof(StringToIntConverter))]
     public int LongLimit { get; set; }
     public int LongRemaining { get; set; }
 

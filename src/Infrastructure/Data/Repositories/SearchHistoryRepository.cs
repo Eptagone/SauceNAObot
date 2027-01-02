@@ -4,7 +4,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.EntityFrameworkCore;
 using SauceNAO.Core.Data;
-using SauceNAO.Core.Entities.UserAggregate;
+using SauceNAO.Core.Entities;
 
 namespace SauceNAO.Infrastructure.Data.Repositories;
 

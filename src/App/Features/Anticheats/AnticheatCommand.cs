@@ -3,7 +3,6 @@
 
 using System.Text.RegularExpressions;
 using SauceNAO.App.Resources;
-using SauceNAO.App.Services;
 using SauceNAO.Core.Data;
 using SauceNAO.Core.Entities;
 using SauceNAO.Core.Services;
@@ -319,15 +318,10 @@ sealed partial class AnticheatCommand(
     }
 
     private Task ReplyAsync(Message message, string text, CancellationToken cancellationToken) =>
-        client.SendMessageAsync(
+        client.ReplyAsync(
+            message,
             text,
-            chatId: message.Chat.Id,
             parseMode: FormatStyles.HTML,
-            replyParameters: new()
-            {
-                AllowSendingWithoutReply = true,
-                MessageId = message.MessageId,
-            },
             cancellationToken: cancellationToken
         );
 

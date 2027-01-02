@@ -35,15 +35,10 @@ sealed class HelpCommand(
             builder.AppendUrl(localizer["SupportChat"], options.Value.SupportChatInvitationLink);
         }
         var replyMarkup = builder.Any() ? new InlineKeyboardMarkup(builder) : null;
-        await client.SendMessageAsync(
+        await client.ReplyAsync(
+            message,
             localizer["Help"],
-            chatId: message.Chat.Id,
             parseMode: FormatStyles.HTML,
-            replyParameters: new()
-            {
-                AllowSendingWithoutReply = true,
-                MessageId = message.MessageId,
-            },
             replyMarkup: replyMarkup,
             cancellationToken: cancellationToken
         );

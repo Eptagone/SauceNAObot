@@ -8,7 +8,7 @@ using Telegram.BotAPI;
 using Telegram.BotAPI.AvailableMethods;
 using Telegram.BotAPI.AvailableTypes;
 
-namespace SauceNAO.App.Services;
+namespace SauceNAO.App.Features.Anticheats;
 
 sealed class AnticheatService(
     IContextProvider contextProvider,
@@ -58,14 +58,9 @@ sealed class AnticheatService(
             await repository.UpdateAsync(blocked, cancellationToken);
         }
 
-        await client.SendMessageAsync(
+        await client.ReplyAsync(
+            requestMessage,
             localizer["NoCheating"],
-            chatId: requestMessage.Chat.Id,
-            replyParameters: new()
-            {
-                AllowSendingWithoutReply = true,
-                MessageId = requestMessage.MessageId,
-            },
             cancellationToken: cancellationToken
         );
         return true;

@@ -5,10 +5,10 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using SauceNAO.App.Exceptions;
+using SauceNAO.App.Features.Anticheats;
 using SauceNAO.App.Features.ApiKeys;
 using SauceNAO.App.Features.Sauce;
 using SauceNAO.App.Resources;
-using SauceNAO.App.Services;
 
 namespace SauceNAO.Tests;
 
@@ -114,6 +114,11 @@ public class LocalizationTests
             {
                 await Assert.That(noCheating.Value).IsNotEqualTo(defaultNoCheating);
             }
+
+            var sauceLocalizer = new BetterStringLocalizer<SauceHandler>(factory, ctx);
+            var searching = sauceLocalizer["Searching"];
+            await Assert.That(searching.ResourceNotFound).IsFalse();
+            await Assert.That(searching.Value).IsNotEqualTo("Searching");
         }
 
         // DeleteApiKeyHandler.DeletionCancelled exists

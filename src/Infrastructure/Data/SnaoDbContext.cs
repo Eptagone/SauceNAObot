@@ -3,7 +3,6 @@
 
 using Microsoft.EntityFrameworkCore;
 using SauceNAO.Core.Entities;
-using SauceNAO.Core.Entities.UserAggregate;
 using SauceNAO.Infrastructure.Data.Configuration;
 
 namespace SauceNAO.Infrastructure.Data;

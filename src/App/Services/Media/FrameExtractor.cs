@@ -7,7 +7,7 @@ using SauceNAO.Core.Configuration;
 using SauceNAO.Core.Exceptions;
 using SauceNAO.Core.Services;
 
-namespace SauceNAO.App.Services;
+namespace SauceNAO.App.Services.Media;
 
 /// <summary>
 /// Provides functionality to extract frames from video files.

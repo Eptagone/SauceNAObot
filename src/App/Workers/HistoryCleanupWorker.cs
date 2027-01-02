@@ -3,7 +3,7 @@
 
 using SauceNAO.Core.Data;
 
-namespace SauceNAO.App;
+namespace SauceNAO.App.Workers;
 
 /// <summary>
 /// Periodically prunes expired user search records (older than 1 month) and unreferenced cached

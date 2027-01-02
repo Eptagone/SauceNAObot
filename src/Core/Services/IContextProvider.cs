@@ -2,7 +2,6 @@
 // Licensed under the GNU General Public License v3.0, See LICENCE in the project root for license information.
 
 using SauceNAO.Core.Entities;
-using SauceNAO.Core.Entities.UserAggregate;
 using Telegram.BotAPI.AvailableTypes;
 
 namespace SauceNAO.Core.Services;

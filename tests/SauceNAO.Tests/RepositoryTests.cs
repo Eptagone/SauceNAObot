@@ -3,7 +3,7 @@
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using SauceNAO.Core.Entities.UserAggregate;
+using SauceNAO.Core.Entities;
 using SauceNAO.Infrastructure.Data;
 using SauceNAO.Infrastructure.Data.Repositories;
 using Telegram.BotAPI.AvailableTypes;

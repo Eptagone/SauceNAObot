@@ -61,15 +61,10 @@ sealed class SetLangCommand(
         if (languageCode is null)
         {
             await contextProvider.LoadAsync(message, cancellationToken);
-            await client.SendMessageAsync(
+            await client.ReplyAsync(
+                message,
                 localizer["SetLangHelp"],
-                chatId: message.Chat.Id,
                 parseMode: FormatStyles.HTML,
-                replyParameters: new()
-                {
-                    AllowSendingWithoutReply = true,
-                    MessageId = message.MessageId,
-                },
                 cancellationToken: cancellationToken
             );
             return;

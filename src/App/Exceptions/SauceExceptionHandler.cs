@@ -83,18 +83,12 @@ class SauceExceptionHandler(
 
         if (exception.SentMessage is null)
         {
-            await client.SendMessageAsync(
+            await client.ReplyAsync(
+                message,
                 text,
-                chatId: message.Chat.Id,
                 parseMode: FormatStyles.HTML,
-                linkPreviewOptions: new() { IsDisabled = true },
-                replyParameters: new()
-                {
-                    ChatId = message.Chat.Id,
-                    MessageId = message.MessageId,
-                    AllowSendingWithoutReply = true,
-                },
                 replyMarkup: replyMarkup,
+                disableLinkPreview: true,
                 cancellationToken: cancellationToken
             );
         }

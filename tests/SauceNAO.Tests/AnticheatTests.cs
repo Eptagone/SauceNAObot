@@ -9,7 +9,7 @@ using Microsoft.Extensions.Options;
 using SauceNAO.App.Features.Anticheats;
 using SauceNAO.App.Features.Sauce;
 using SauceNAO.App.Resources;
-using SauceNAO.App.Services;
+using SauceNAO.App.Services.Media;
 using SauceNAO.Core;
 using SauceNAO.Core.Entities;
 using SauceNAO.Core.Models;

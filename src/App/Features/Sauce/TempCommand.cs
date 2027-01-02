@@ -62,15 +62,10 @@ sealed class TempCommand(
             return;
         }
 
-        var sentMessage = await client.SendMessageAsync(
+        var sentMessage = await client.ReplyAsync(
+            message,
             localizer["GeneratingTmpUrl"],
-            chatId: message.Chat.Id,
             parseMode: FormatStyles.HTML,
-            replyParameters: new()
-            {
-                AllowSendingWithoutReply = true,
-                MessageId = message.MessageId,
-            },
             cancellationToken: cancellationToken
         );
 
