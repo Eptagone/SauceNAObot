@@ -32,7 +32,7 @@ class HistoryCommand(
         {
             await contextProvider.LoadAsync(message, cancellationToken);
 
-            var action = args.FirstOrDefault();
+            var action = args.FirstOrDefault()?.ToLowerInvariant();
             switch (action)
             {
                 case "clear":
@@ -63,6 +63,7 @@ class HistoryCommand(
                     break;
 
                 default:
+                    var initialQuery = args.Length > 0 ? string.Join(' ', args) : string.Empty;
                     await client.SendMessageAsync(
                         localizer["HistoryHelp"],
                         chatId: message.Chat.Id,
@@ -75,7 +76,7 @@ class HistoryCommand(
                         replyMarkup: new InlineKeyboardMarkup(
                             new InlineKeyboardBuilder().AppendSwitchInlineQueryCurrentChat(
                                 localizer["HistoryHelpButton"],
-                                string.Empty
+                                initialQuery
                             )
                         ),
                         cancellationToken: cancellationToken

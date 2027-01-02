@@ -288,8 +288,9 @@ namespace SauceNAO.Infrastructure.Migrations
                     b.HasIndex("MediaId")
                         .HasDatabaseName("ix_search_records_media_id");
 
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("ix_search_records_user_id");
+                    b.HasIndex("UserId", "UpdatedAt")
+                        .IsDescending(false, true)
+                        .HasDatabaseName("ix_search_records_user_id_updated_at");
 
                     b.ToTable("search_records", (string)null);
                 });

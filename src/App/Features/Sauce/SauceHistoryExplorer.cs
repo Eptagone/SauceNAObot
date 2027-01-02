@@ -7,6 +7,7 @@ using SauceNAO.Core.Data;
 using SauceNAO.Core.Services;
 using Telegram.BotAPI;
 using Telegram.BotAPI.InlineMode;
+using SauceModel = SauceNAO.Core.Models.Sauce;
 
 namespace SauceNAO.App.Features.Sauce;
 
@@ -21,6 +22,12 @@ sealed class SauceHistoryExplorer(
     ITelegramBotClient client
 ) : IInlineQueryHandler
 {
+    private const int PageSize = 10;
+    private const int MaxCaptionLength = 1024;
+    private const int MaxMessageLength = 4096;
+    private const int MaxTitleLength = 120;
+    private const int MaxDescriptionLength = 120;
+
     public async Task<bool> TryHandleAsync(
         InlineQuery inlineQuery,
         CancellationToken cancellationToken = default
@@ -32,35 +39,48 @@ sealed class SauceHistoryExplorer(
 
     private async Task HandleAsync(InlineQuery inlineQuery, CancellationToken cancellationToken)
     {
-        var offset = string.IsNullOrEmpty(inlineQuery.Offset) ? 0 : int.Parse(inlineQuery.Offset);
-        var items = await historyRepository.SearchAsync(
-            inlineQuery.From.Id,
-            inlineQuery.Query,
-            10,
-            offset,
-            cancellationToken
-        );
+        var offset =
+            int.TryParse(inlineQuery.Offset, out var parsedOffset) && parsedOffset >= 0
+                ? parsedOffset
+                : 0;
 
-        var user = await contextProvider.LoadAsync(inlineQuery.From, cancellationToken);
+        var fetched = (
+            await historyRepository.SearchAsync(
+                inlineQuery.From.Id,
+                inlineQuery.Query,
+                PageSize + 1,
+                offset,
+                cancellationToken
+            )
+        ).ToList();
+
+        var hasMore = fetched.Count > PageSize;
+        var items = hasMore ? fetched.Take(PageSize).ToList() : fetched;
+
+        await contextProvider.LoadAsync(inlineQuery.From, cancellationToken);
 
         var results = items
             .Select(record =>
             {
-                var sauces = record.Media.Sauces.Where(s => s.Similarity >= record.Similarity);
-                var (sauceText, keyboard) = sauceHandler.CookSauces(sauces);
-                var title = sauces
-                    .Select(s => s.Title)
-                    .FirstOrDefault(title => !string.IsNullOrEmpty(title));
-                if (string.IsNullOrEmpty(title))
-                {
-                    title = "Noname";
-                }
+                var sauces = record
+                    .Media.Sauces.Where(s => s.Similarity >= record.Similarity)
+                    .ToList();
+                var maxTextLength =
+                    record.Media.MediaType == TelegramMediaType.Sticker
+                        ? MaxMessageLength
+                        : MaxCaptionLength;
+                var (sauceText, keyboard) = sauceHandler.CookSauces(sauces, maxTextLength);
+                var (title, description) = this.BuildPreviewMetadata(
+                    sauces,
+                    record.Media.MediaType
+                );
+                var id = record.Id.ToString();
 
                 InlineQueryResult result = record.Media.MediaType switch
                 {
                     TelegramMediaType.Animation => new InlineQueryResultCachedGif
                     {
-                        Id = offset.ToString(),
+                        Id = id,
                         GifFileId = record.Media.FileId,
                         Title = title,
                         Caption = sauceText,
@@ -69,19 +89,21 @@ sealed class SauceHistoryExplorer(
                     },
                     TelegramMediaType.Photo => new InlineQueryResultCachedPhoto
                     {
-                        Id = offset.ToString(),
+                        Id = id,
                         PhotoFileId = record.Media.FileId,
                         Title = title,
-                        Description = record.Media.MediaType.ToString(),
+                        Description = description,
                         Caption = sauceText,
                         ParseMode = FormatStyles.HTML,
                         ReplyMarkup = keyboard,
                     },
                     TelegramMediaType.Sticker => new InlineQueryResultCachedSticker
                     {
-                        Id = offset.ToString(),
+                        Id = id,
                         StickerFileId = record.Media.FileId,
-                        InputMessageContent = new InputTextMessageContent(sauceText)
+                        InputMessageContent = new InputTextMessageContent(
+                            string.IsNullOrEmpty(sauceText) ? title : sauceText
+                        )
                         {
                             ParseMode = FormatStyles.HTML,
                         },
@@ -89,20 +111,20 @@ sealed class SauceHistoryExplorer(
                     },
                     TelegramMediaType.Video => new InlineQueryResultCachedVideo
                     {
-                        Id = offset.ToString(),
+                        Id = id,
                         VideoFileId = record.Media.FileId,
                         Title = title,
-                        Description = record.Media.MediaType.ToString(),
+                        Description = description,
                         Caption = sauceText,
                         ParseMode = FormatStyles.HTML,
                         ReplyMarkup = keyboard,
                     },
                     _ => new InlineQueryResultCachedDocument
                     {
-                        Id = offset.ToString(),
+                        Id = id,
                         DocumentFileId = record.Media.FileId,
                         Title = title,
-                        Description = record.Media.MediaType.ToString(),
+                        Description = description,
                         Caption = sauceText,
                         ParseMode = FormatStyles.HTML,
                         ReplyMarkup = keyboard,
@@ -112,37 +134,68 @@ sealed class SauceHistoryExplorer(
             })
             .ToList();
 
-        if (results.Count == 0)
+        if (results.Count == 0 && offset == 0)
         {
-            var text = localizer["HistoryEmpty"];
+            var hasSearchQuery = !string.IsNullOrWhiteSpace(inlineQuery.Query);
+            var text = hasSearchQuery ? localizer["HistoryNoMatches"] : localizer["HistoryEmpty"];
             results.Add(
                 new InlineQueryResultArticle
                 {
-                    Id = "None",
+                    Id = hasSearchQuery ? "no-matches" : "empty",
                     Title = text,
                     InputMessageContent = new InputTextMessageContent(text),
                 }
             );
         }
 
-        // Update the result Id
-        foreach (var result in results)
-        {
-            offset++;
-            result.Id = offset.ToString();
-        }
-
         var answer = new AnswerInlineQueryArgs(inlineQuery.Id, results.ToArray())
         {
-            NextOffset = results.Count < 10 ? null : offset.ToString(),
+            NextOffset = hasMore ? (offset + items.Count).ToString() : null,
             IsPersonal = true,
 #if DEBUG
-            CacheTime = 8
+            CacheTime = 8,
 #else
-            CacheTime = 240
+            CacheTime = 20,
 #endif
         };
 
         await client.AnswerInlineQueryAsync(answer, cancellationToken: cancellationToken);
     }
+
+    private (string Title, string Description) BuildPreviewMetadata(
+        IReadOnlyList<SauceModel> sauces,
+        TelegramMediaType mediaType
+    )
+    {
+        var title = sauces.Select(s => s.Title).FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
+        var characters = sauces
+            .Select(s => s.Characters)
+            .FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
+        var material = sauces
+            .Select(s => s.Material)
+            .FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
+        var author = sauces
+            .Select(s => s.Author)
+            .FirstOrDefault(v => !string.IsNullOrWhiteSpace(v));
+
+        var rawTitle = title ?? characters ?? material ?? author ?? localizer["Untitled"];
+        var descriptionParts = new[] { characters, material, author }
+            .Where(v =>
+                !string.IsNullOrWhiteSpace(v)
+                && !string.Equals(v, rawTitle, StringComparison.OrdinalIgnoreCase)
+            )
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var resolvedTitle = Truncate(rawTitle, MaxTitleLength);
+        var description =
+            descriptionParts.Count > 0
+                ? Truncate(string.Join(" • ", descriptionParts), MaxDescriptionLength)
+                : mediaType.ToString();
+
+        return (resolvedTitle, description);
+    }
+
+    private static string Truncate(string value, int maxLength) =>
+        value.Length > maxLength ? value[..(maxLength - 1)] + "…" : value;
 }

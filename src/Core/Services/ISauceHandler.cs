@@ -36,6 +36,10 @@ public interface ISauceHandler
     /// Build the sauce info and keyboard for the given sauces
     /// </summary>
     /// <param name="sauces">List of sauces</param>
+    /// <param name="maxLength">Maximum character length of the formatted text (4096 for messages, 1024 for media captions)</param>
     /// <returns></returns>
-    ValueTuple<string, InlineKeyboardMarkup> CookSauces(IEnumerable<Sauce> sauces);
+    ValueTuple<string, InlineKeyboardMarkup> CookSauces(
+        IEnumerable<Sauce> sauces,
+        int maxLength = 4096
+    );
 }

@@ -24,6 +24,10 @@ partial class SnaoDbContext(DbContextOptions options) : DbContext(options)
         modelBuilder.Entity<MediaFile>().HasIndex(u => u.FileUniqueId).IsUnique();
         modelBuilder.Entity<MediaFile>().HasIndex(u => u.FileId).IsUnique();
         modelBuilder.Entity<MediaFile>().ComplexCollection(e => e.Sauces, b => b.ToJson());
+        modelBuilder
+            .Entity<SearchRecord>()
+            .HasIndex("UserId", nameof(SearchRecord.UpdatedAt))
+            .IsDescending(false, true);
         modelBuilder.Entity<AnticheatBot>(b =>
         {
             b.HasIndex(e => new { e.GroupId, e.BotUsername }).IsUnique();

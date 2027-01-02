@@ -249,7 +249,10 @@ sealed class SauceHandler(
         await searchHistory.UpdateAsync(record, cancellationToken);
     }
 
-    public ValueTuple<string, InlineKeyboardMarkup> CookSauces(IEnumerable<Sauce> sauces)
+    public ValueTuple<string, InlineKeyboardMarkup> CookSauces(
+        IEnumerable<Sauce> sauces,
+        int maxLength = 4096
+    )
     {
         var builder = new StringBuilder();
         var title = sauces.Select(s => s.Title).FirstOrDefault(v => !string.IsNullOrEmpty(v));
@@ -264,7 +267,7 @@ sealed class SauceHandler(
             .Select(r => r.EstimationTime)
             .FirstOrDefault(v => !string.IsNullOrEmpty(v));
 
-        const int maxMessageLength = 4096;
+        var maxMessageLength = Math.Max(1, maxLength);
 
         // Add the title to the sauce.
         if (!string.IsNullOrEmpty(title))
