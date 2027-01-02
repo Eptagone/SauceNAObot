@@ -1,5 +1,5 @@
-ApiKeyHelp=إذا كنت تدعم بالفعل <a href="https://www.patreon.com/saucenao">Xamayon</a> (مبتكر موقع saucenao.com)، فيمكنك استخدام مفتاح API الخاص بك مع البوت.\n<pre>/apikey add &lt;name&gt; &lt;apikey&gt; [--public] - إضافة مفتاح API جديد\n/apikey list - عرض مفاتيح API المحفوظة\n/apikey delete &lt;apikey_name&gt; - حذف مفتاح API\n/apikey show &lt;apikey_name&gt; - عرض مفتاح API</pre>
-ApiKeyList=مفاتيح API المحفوظة لديك:\n{0}\n\nأضف مفتاحاً جديداً باستخدام <code>/apikey add</code>.\nاحذف مفتاحاً باستخدام <code>/apikey delete &lt;apikey_name&gt;</code>.\nهل نسيت مفتاح API الخاص بك؟ استخدم <code>/apikey show &lt;apikey_name&gt;</code> لعرضه مجدداً.
-ApiKeyListEmpty=لم تقم بإضافة أي مفاتيح API بعد. استخدم <code>/apikey add</code> لإضافة واحد.
+ApiKeyHelp=إذا كنت تدعم بالفعل <a href="https://www.patreon.com/saucenao">Xamayon</a> (مبتكر موقع saucenao.com)، فيمكنك استخدام مفتاح API الخاص بك مع البوت.\n<pre>/apikeys add &lt;name&gt; &lt;apikey&gt; [--public] - إضافة مفتاح API جديد\n/apikeys list - عرض مفاتيح API المحفوظة\n/apikeys remove &lt;apikey_name&gt; - إزالة مفتاح API\n/apikeys show &lt;apikey_name&gt; - عرض مفتاح API</pre>
+ApiKeyList=مفاتيح API المحفوظة لديك:\n{0}\n\nأضف مفتاحاً جديداً باستخدام <code>/apikeys add</code>.\nأزل مفتاحاً باستخدام <code>/apikeys remove &lt;apikey_name&gt;</code>.\nهل نسيت مفتاح API الخاص بك؟ استخدم <code>/apikeys show &lt;apikey_name&gt;</code> لعرضه مجدداً.
+ApiKeyListEmpty=لم تقم بإضافة أي مفاتيح API بعد. استخدم <code>/apikeys add</code> لإضافة واحد.
 ApiKeyDetail=مفتاح API الخاص بك هو: <code>{0}</code>
 NotFound=لم يتم العثور على مفتاح API.

@@ -58,7 +58,6 @@ class HistoryCommand(
                     break;
 
                 default:
-                    var initialQuery = args.Length > 0 ? string.Join(' ', args) : string.Empty;
                     await client.ReplyAsync(
                         message,
                         localizer["HistoryHelp"],
@@ -66,7 +65,7 @@ class HistoryCommand(
                         replyMarkup: new InlineKeyboardMarkup(
                             new InlineKeyboardBuilder().AppendSwitchInlineQueryCurrentChat(
                                 localizer["HistoryHelpButton"],
-                                initialQuery
+                                string.Empty
                             )
                         ),
                         cancellationToken: cancellationToken

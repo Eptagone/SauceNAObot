@@ -79,6 +79,8 @@ sealed partial class AnticheatCommand(
 
             case "remove":
             case "delete":
+            case "del":
+            case "rm":
                 await this.HandleRemoveAsync(
                     message,
                     group,
@@ -92,6 +94,7 @@ sealed partial class AnticheatCommand(
                 break;
 
             case "clear":
+            case "clean":
                 await repository.ClearGroupAsync(group.Id, cancellationToken);
                 await this.ReplyAsync(message, localizer["ListCleared"], cancellationToken);
                 break;

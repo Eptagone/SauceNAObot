@@ -21,9 +21,9 @@ This bot was created by a third party to use SauceNAO on Telegram. The project h
 | :--- | :--- | :--- | :--- |
 | `/sauce` *(aliases: `/source`, `/snao`, `/search`, `/salsa`)* | Private & Groups | Search the source of an image, video, GIF, sticker, or direct public image URL. | `/sauce` *(reply to media or URL)*<br>`/sauce 70` *(similarity 10–90)*<br>`/sauce https://example.com/image.jpg`<br>`/sauce 40 https://example.com/image.jpg` |
 | `/temp` | Private & Groups | Generate a temporary image link with Google Lens, Yandex, and SauceNAO buttons. | `/temp` *(reply to media)* |
-| `/history` *(alias: `/historial`)* | Private | Browse, search, or clear your personal search history. | `/history`<br>`/history rem rezero`<br>`/history clear` |
+| `/history` *(alias: `/historial`)* | Private | Browse or clear your personal search history. | `/history`<br>`/history clear` |
 | `/anticheats` *(alias: `/anticheat`)* | Group Admins | Block image searches from registered game bots in the current group. | `/anticheats add @GameBot`<br>`/anticheats add` *(reply to a bot message)*<br>`/anticheats remove @GameBot`<br>`/anticheats list`<br>`/anticheats clear` |
-| `/apikeys` | Private | Add, inspect, or delete your SauceNAO API keys (private or shared public). | `/apikeys add <name> <key> [--public]`<br>`/apikeys list`<br>`/apikeys show <name>`<br>`/apikeys delete <name> [--force]` |
+| `/apikeys` *(alias: `/apikey`)* | Private | Add, inspect, or remove your SauceNAO API keys (private or shared public). | `/apikeys add <name> <key> [--public]`<br>`/apikeys list`<br>`/apikeys show <name>`<br>`/apikeys remove <name> [--force]` |
 | `/setlang` *(aliases: `/setchatlang`, `/setlanguage`, `/setchatlanguage`)* | Private & Group Admins | Set the preferred language for your private chat or group. | `/setlang es`<br>`/setlang pt-BR`<br>`/setlang zh-Hans` |
 | `/help` *(alias: `/ayuda`)* | Private & Groups | Show quick usage tips and support chat link. | `/help` |
 

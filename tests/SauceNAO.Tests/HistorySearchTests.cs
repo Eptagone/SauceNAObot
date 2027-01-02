@@ -315,7 +315,7 @@ public class HistorySearchTests
     }
 
     [Test]
-    public async Task HistoryCommand_HandlesCaseInsensitiveClearAndPrefillsInlineQuery()
+    public async Task HistoryCommand_HandlesCaseInsensitiveClearAndEmptyInlineQuery()
     {
         var factory = CreateFactory();
         var cultureContext = new CultureContext();
@@ -339,7 +339,7 @@ public class HistorySearchTests
         await command.InvokeAsync(dm, ["CLEAR"], default);
         await Assert.That(repo.ClearCalls).IsEqualTo(1);
 
-        // /history rem rezero -> pre-fills SwitchInlineQueryCurrentChat with "rem rezero"
+        // /history help button always opens empty inline query (does not forward args)
         await command.InvokeAsync(dm, ["rem", "rezero"], default);
         var call = botClient.Calls.Last(c => c.Method == MethodNames.SendMessage);
         var buttonQuery = call
@@ -347,6 +347,6 @@ public class HistorySearchTests
             .GetProperty("inline_keyboard")[0][0]
             .GetProperty("switch_inline_query_current_chat")
             .GetString();
-        await Assert.That(buttonQuery).IsEqualTo("rem rezero");
+        await Assert.That(buttonQuery).IsEqualTo(string.Empty);
     }
 }

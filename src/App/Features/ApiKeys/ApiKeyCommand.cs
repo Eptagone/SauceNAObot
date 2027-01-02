@@ -13,7 +13,7 @@ using Telegram.BotAPI.Extensions.Commands;
 namespace SauceNAO.App.Features.ApiKeys;
 
 [
-    BotCommand("apikeys", "Manage your API keys to use with the bot"),
+    BotCommand("apikeys", "Manage your API keys to use with the bot", ["apikey"]),
     LocalizedBotCommand("es", "Gestionar tus claves API para usar con el bot"),
     BotCommandVisibility(BotCommandVisibility.PrivateChats)
 ]
@@ -34,7 +34,7 @@ sealed class ApiKeyCommand(
         if (message.Chat.Type == ChatTypes.Private)
         {
             await contextProvider.LoadAsync(message, cancellationToken);
-            var action = args.FirstOrDefault() ?? "help";
+            var action = args.FirstOrDefault()?.ToLowerInvariant() ?? "help";
             switch (action)
             {
                 case "add":
@@ -43,7 +43,7 @@ sealed class ApiKeyCommand(
                             args.ElementAtOrDefault(1),
                             args.ElementAtOrDefault(2)
                         );
-                        var isPublicArg = args.ElementAtOrDefault(3);
+                        var isPublicArg = args.ElementAtOrDefault(3)?.ToLowerInvariant();
                         if (
                             isPublicArg == "true"
                             || isPublicArg == "--public"
@@ -56,8 +56,10 @@ sealed class ApiKeyCommand(
                     }
                     break;
 
-                case "delete":
                 case "remove":
+                case "delete":
+                case "del":
+                case "rm":
                     {
                         var name = args.ElementAtOrDefault(1);
                         if (string.IsNullOrEmpty(name))
@@ -65,7 +67,7 @@ sealed class ApiKeyCommand(
                             goto default;
                         }
                         var state = new DeleteApiKeyState(name);
-                        var forceArg = args.ElementAtOrDefault(2);
+                        var forceArg = args.ElementAtOrDefault(2)?.ToLowerInvariant();
                         if (forceArg == "--force" || forceArg == "—force")
                         {
                             state.ConfirmDelete = true;

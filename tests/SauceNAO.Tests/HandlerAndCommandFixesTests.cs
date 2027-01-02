@@ -271,4 +271,41 @@ public class HandlerAndCommandFixesTests
 
         await Assert.That(historyRepo.LastSearchTerm).IsEqualTo("hatsune miku");
     }
+
+    [Test]
+    public async Task ApiKeyCommand_SupportsApikeyAliasAndCaseInsensitiveRemoveAliases()
+    {
+        var registry = new CommandRegistry([typeof(ApiKeyCommand)]);
+        await Assert.That(registry.TryGetCommandType("apikeys", out var t1)).IsTrue();
+        await Assert.That(registry.TryGetCommandType("apikey", out var t2)).IsTrue();
+        await Assert.That(t1).IsEqualTo(typeof(ApiKeyCommand));
+        await Assert.That(t2).IsEqualTo(typeof(ApiKeyCommand));
+
+        var factory = CreateFactory();
+        var cultureContext = new CultureContext();
+        var dm = new Message
+        {
+            MessageId = 1,
+            Chat = new Chat { Id = 10, Type = ChatTypes.Private },
+            From = new User { Id = 10, FirstName = "Alice" },
+        };
+
+        foreach (var verb in new[] { "remove", "REMOVE", "delete", "del", "rm" })
+        {
+            var stateManager = new FakeStateManager();
+            var command = new ApiKeyCommand(
+                stateManager,
+                new FakeApiKeyRepository(),
+                new FakeContextProvider(cultureContext),
+                new BetterStringLocalizer<ApiKeyCommand>(factory, cultureContext),
+                new FakeTelegramBotClient()
+            );
+
+            await command.InvokeAsync(dm, [verb, "mykey", "--FORCE"], default);
+            var dispatched = await stateManager.GetAsync<DeleteApiKeyState>(dm, default);
+            await Assert.That(dispatched).IsNotNull();
+            await Assert.That(dispatched!.Name).IsEqualTo("mykey");
+            await Assert.That(dispatched.ConfirmDelete).IsTrue();
+        }
+    }
 }
